@@ -1,3 +1,9 @@
+import pkg from './package.json'
+
+const vercelEnv = process.env.VERCEL_ENV || 'development'
+const enableVercelInsights = vercelEnv === 'production' || vercelEnv === 'preview'
+const enableSentry = Boolean(process.env.NUXT_PUBLIC_SENTRY_DSN)
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -7,7 +13,10 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     '@nuxt/image',
     'nuxt-libras',
-    '@nuxtjs/mdc'
+    '@nuxtjs/sitemap',
+    '@nuxtjs/robots',
+    ...(enableSentry ? ['@sentry/nuxt/module'] as const : []),
+    ...(enableVercelInsights ? ['@vercel/analytics/nuxt', '@vercel/speed-insights/nuxt'] as const : [])
   ],
 
   devtools: {
@@ -15,6 +24,23 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/css/main.css'],
+
+  site: {
+    url: 'https://darlanprado.vercel.app',
+    name: 'Darlan Prado'
+  },
+
+  runtimeConfig: {
+    public: {
+      appVersion: pkg.version,
+      commitSha: process.env.VERCEL_GIT_COMMIT_SHA || 'local',
+      env: vercelEnv,
+      builtAt: new Date().toISOString(),
+      sentry: {
+        dsn: process.env.NUXT_PUBLIC_SENTRY_DSN || ''
+      }
+    }
+  },
 
   routeRules: {
     '/': { prerender: true }
@@ -31,22 +57,76 @@ export default defineNuxtConfig({
     }
   },
 
+  image: {
+    provider: process.env.VERCEL ? 'vercel' : 'ipx',
+    domains: ['darlanprado.vercel.app'],
+    screens: {
+      xs: 320,
+      sm: 640,
+      md: 768,
+      lg: 1024,
+      xl: 1280,
+      xxl: 1536
+    }
+  },
+
+  robots: {
+    sitemap: 'https://darlanprado.vercel.app/sitemap.xml'
+  },
+
+  ...(enableSentry
+    ? {
+        sentry: {
+          enabled: true,
+          sourceMapsUploadOptions: process.env.SENTRY_AUTH_TOKEN
+            ? {
+                authToken: process.env.SENTRY_AUTH_TOKEN
+              }
+            : undefined
+        }
+      }
+    : {}),
+
   i18n: {
     defaultLocale: 'br',
     strategy: 'prefix_except_default',
     locales: [
-      { code: 'us', name: 'English' },
-      { code: 'br', name: 'Português' }
+      { code: 'us', name: 'English', language: 'en-US' },
+      { code: 'br', name: 'Português', language: 'pt-BR' }
     ],
     customRoutes: 'config',
     pages: {
-      projects: {
+      'projetos': {
         us: '/projects',
         br: '/projetos'
       },
-      project: {
-        us: '/project',
-        br: '/projeto'
+      'bibliotecas': {
+        us: '/libraries',
+        br: '/bibliotecas'
+      },
+      'biblioteca/nuxt-yup': {
+        us: '/library/nuxt-yup',
+        br: '/biblioteca/nuxt-yup'
+      },
+      'projeto/BashApp': {
+        us: '/project/bashapp',
+        br: '/projeto/bashapp'
+      },
+      'projeto/Brasilcap': {
+        us: '/project/brasilcap',
+        br: '/projeto/brasilcap'
+      },
+      'projeto/ResumePro': {
+        us: '/project/resumepro',
+        br: '/projeto/resumepro'
+      },
+      'projeto/Rodobens': {
+        us: '/project/rodobens',
+        br: '/projeto/rodobens'
+      },
+      'projeto/Seth': {
+        us: '/project/seth',
+        br: '/projeto/seth'
       }
     }
   }

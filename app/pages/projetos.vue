@@ -2,6 +2,8 @@
 const { t } = useI18n({
   useScope: 'local'
 })
+
+const localePath = useLocalePath()
 </script>
 
 <template>
@@ -11,42 +13,37 @@ const { t } = useI18n({
 
       <UPageBody>
         <ProjectsProjectCard
-          title="Portifólio"
-          :description="t('portifolio_description')"
-          to="/"
-        />
-        <ProjectsProjectCard
           title="ResumePro"
           reverse
           :description="t('resume_pro_description')"
           src-image="/projects/resume_pro/home.png"
-          more="/projeto/resumepro"
+          :more="localePath('/projeto/resumepro')"
         />
         <ProjectsProjectCard
           title="BashApp"
           :description="t('bash_app_descriptrion')"
           src-image="/projects/bash_app/home.png"
-          more="/projeto/bashapp"
+          :more="localePath('/projeto/bashapp')"
         />
         <ProjectsProjectCard
           title="Seth"
           reverse
           :description="t('seth_total_description')"
           src-image="/projects/seth_total/home.png"
-          more="/projeto/seth"
+          :more="localePath('/projeto/seth')"
         />
         <ProjectsProjectCard
           title="Brasilcap"
           :description="t('brasilcap_description')"
           src-image="/projects/brasilcap/home.png"
-          more="/projeto/brasilcap"
+          :more="localePath('/projeto/brasilcap')"
         />
         <ProjectsProjectCard
           title="Rodobens"
           reverse
           :description="t('rodobens_description')"
           src-image="/projects/rodobens/home.png"
-          more="/projeto/rodobens"
+          :more="localePath('/projeto/rodobens')"
         />
       </UPageBody>
     </UContainer>

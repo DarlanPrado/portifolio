@@ -11,12 +11,15 @@ watch(locale, (code) => {
 
 <template>
   <USelect
+    id="lang-switcher"
     v-model="languageSelected"
     :items="availableLocales"
     value-key="code"
     label-key="name"
+    name="language"
     :icon="`i-flagpack-${languageSelected}`"
     class="w-48"
+    aria-label="Language"
     @change="() => navigateTo(switchLocalePath(languageSelected))"
   />
 </template>

@@ -25,20 +25,25 @@ const technologies = [
           <NuxtImg
             class="rounded-2xl"
             src="/projects/seth_total/home.png"
+            width="1280"
+            height="720"
+            format="webp"
+            sizes="(max-width: 768px) 100vw, 1024px"
+            :alt="t('hero_image_alt')"
           />
           <div class="mx-4 space-y-8">
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('about_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('about_p1') }}</p>
               </div>
             </section>
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('contribution_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('contribution_p1') }}</p>
                 <p>{{ t('contribution_p2') }}</p>
@@ -55,6 +60,7 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "hero_image_alt": "Screenshot of the Seth financial management platform home screen for billing and collections",
     "about_title": "About the project",
     "about_p1": "Financial management platform for small and medium businesses that need to bill, collect, and control finances in one place. It covers the full cycle — from credit checks with Serasa through collections automation via WhatsApp, SMS, email, and voice bots, plus issuance of bank slips, PIX, card payments, and invoices.",
     "contribution_title": "My contribution",
@@ -62,6 +68,7 @@ const technologies = [
     "contribution_p2": "I also took over a discontinued mobile app — with no prior React Native experience, I reviewed the app, fixed issues, and published to both stores (App Store and Google Play), including push notifications. The app initially drove adoption from over 10% of existing customers. Within three months, I helped turn Seth into a public product, reaching 200+ registered companies while we kept shipping improvements."
   },
   "br": {
+    "hero_image_alt": "Captura de tela da interface inicial da plataforma Seth de gestão financeira e cobrança",
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma de gestão financeira voltada para pequenas e médias empresas que precisam cobrar, receber e controlar o financeiro em um só lugar. Cobre o ciclo completo — da análise de crédito junto ao Serasa até negativação, automação de cobranças via WhatsApp, SMS, e-mail e robô de voz, além de emissão de boletos, PIX, cartão e notas fiscais.",
     "contribution_title": "Minha contribuição",
