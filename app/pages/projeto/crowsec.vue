@@ -97,7 +97,7 @@ const platformUrl = 'https://app.crowsec.com.br/login'
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma B2B de treinamento prático em cibersegurança para empresas, com trilhas, desafios hands-on, certificados com validação pública e um painel do gestor para times e licenças. Multi-tenant, com perfis de aluno, gestor e admin.",
     "contribution_title": "Minha parte",
-    "contribution_intro": "projetei e fui dono da arquitetura do frontend, em Nuxt e TypeScript, na frente de uma API em Laravel. O MVP ficou pronto em 3 meses.",
+    "contribution_intro": "Projetei e fui dono da arquitetura do frontend, em Nuxt e TypeScript, na frente de uma API em Laravel. O MVP ficou pronto em 3 meses.",
     "bullet_bff": "BFF com Nitro: a API fica totalmente oculta e o token dela nunca chega ao navegador, que recebe uma sessão própria em cookie httpOnly assinado. A sessão é validada no servidor a cada request, inclusive no SSR, e renovada quando precisa; o cliente recebe o estado hidratado e usa só pra experiência, como as permissões na interface.",
     "bullet_security": "Segurança na camada do BFF com nuxt-security: headers de segurança, CORS e origem restritos, validação de tipos de arquivo, proteção contra XSS e injeção, e controle de permissões.",
     "bullet_layers": "Organização por domínio com Nuxt Layers e fronteiras garantidas por lint; defini estrutura, padrões, nomenclatura e componentização sobre o Nuxt UI personalizado.",

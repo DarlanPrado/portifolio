@@ -59,21 +59,6 @@ const screenshots = [
 
       <UContainer>
         <UPageBody>
-          <div class="mx-4 mb-8 space-y-6">
-            <NuxtImg
-              v-for="(shot, index) in screenshots"
-              :key="shot.src"
-              class="w-full rounded-2xl"
-              :src="shot.src"
-              :width="shot.width"
-              :height="shot.height"
-              format="webp"
-              sizes="sm:100vw md:900px lg:1100px"
-              :alt="t(shot.altKey)"
-              :loading="shot.loading"
-              :fetchpriority="index === 0 ? 'high' : undefined"
-            />
-          </div>
           <div class="mx-4 space-y-8">
             <section>
               <h3 class="mb-3 text-2xl font-semibold text-default">
@@ -102,6 +87,20 @@ const screenshots = [
             </div>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
+          <div class="mx-4 mt-8 space-y-6">
+            <NuxtImg
+              v-for="(shot, index) in screenshots"
+              :key="shot.src"
+              class="w-full rounded-2xl"
+              :src="shot.src"
+              :width="shot.width"
+              :height="shot.height"
+              format="webp"
+              sizes="sm:100vw md:900px lg:1100px"
+              :alt="t(shot.altKey)"
+              :loading="shot.loading"
+            />
+          </div>
         </UPageBody>
       </UContainer>
     </UContainer>
@@ -129,7 +128,7 @@ const screenshots = [
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma B2C da HiSoft para aprender hacking na prática.",
     "contribution_title": "Minha parte",
-    "contribution_p1": "atuei na manutenção da plataforma, com correção de bugs e melhorias de UX/UI e de performance.",
+    "contribution_p1": "Atuei na manutenção da plataforma, com correção de bugs e melhorias de UX/UI e de performance.",
     "platform_cta": "Acessar a plataforma",
     "img_painel_alt": "Painel do Hacking Club com o curso em andamento, o gráfico de habilidades e atalhos para máquinas e desafios",
     "img_maquinas_alt": "Lista de máquinas de campeonato do Hacking Club, com cards de dificuldade, data de lançamento e XP",
