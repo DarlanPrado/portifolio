@@ -12,7 +12,8 @@ useHead(() => ({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: '/favicon.ico' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }
   ],
   htmlAttrs: {
     lang: locale.value === 'br' ? 'pt-BR' : 'en-US'
@@ -120,7 +121,7 @@ useSeoMeta({
     "projects": "Projects",
     "libraries": "Libraries",
     "downloadCv": "Download CV",
-    "createdBy": "Built with",
+    "createdBy": "Made by",
     "seoTitle": "Darlan Prado — Vue 3 and Nuxt frontend developer",
     "seoDescription": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus."
   },

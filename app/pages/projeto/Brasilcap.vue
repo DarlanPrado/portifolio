@@ -24,20 +24,25 @@ const technologies = [
           <NuxtImg
             class="rounded-2xl"
             src="/projects/brasilcap/home.png"
+            width="1280"
+            height="720"
+            format="webp"
+            sizes="(max-width: 768px) 100vw, 1024px"
+            :alt="t('hero_image_alt')"
           />
           <div class="mx-4 space-y-8">
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('about_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('about_p1') }}</p>
               </div>
             </section>
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('contribution_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('contribution_p1') }}</p>
                 <p>{{ t('contribution_p2') }}</p>
@@ -54,6 +59,7 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "hero_image_alt": "Screenshot of the Brasilcap internal capitalization bond sales management system home screen",
     "about_title": "About the project",
     "about_p1": "Internal system built for one of Brazil’s largest capitalization companies — linked to Banco do Brasil, with over 15 million customers and R$6.4 billion in revenue in 2023. The platform centralizes management of capitalization bond sales, customer follow-up, document issuance, and management reporting for the sales force.",
     "contribution_title": "My contribution",
@@ -61,6 +67,7 @@ const technologies = [
     "contribution_p2": "One of the most sensitive phases was leading development of the core integration between Brasilcap and Núclea — infrastructure that processes financial transactions and records operations for the market. This required extra care around data flow, security, consistency, and communication between systems."
   },
   "br": {
+    "hero_image_alt": "Captura de tela da interface inicial do sistema interno Brasilcap de gestão de vendas de consórcios",
     "about_title": "Sobre o projeto",
     "about_p1": "Sistema interno desenvolvido para uma das maiores empresas de capitalização do Brasil — vinculada ao Banco do Brasil, com mais de 15 milhões de clientes e R$ 6,4 bilhões em faturamento em 2023. A plataforma centraliza a gestão de vendas de títulos de capitalização, acompanhamento de clientes, emissão de documentos e geração de relatórios gerenciais para a força de vendas.",
     "contribution_title": "Minha contribuição",

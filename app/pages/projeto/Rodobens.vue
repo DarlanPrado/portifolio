@@ -26,20 +26,25 @@ const technologies = [
           <NuxtImg
             class="rounded-2xl"
             src="/projects/rodobens/home.png"
+            width="1280"
+            height="720"
+            format="webp"
+            sizes="(max-width: 768px) 100vw, 1024px"
+            :alt="t('hero_image_alt')"
           />
           <div class="mx-4 space-y-8">
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('about_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('about_p1') }}</p>
               </div>
             </section>
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('contribution_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('contribution_p1') }}</p>
                 <p>{{ t('contribution_p2') }}</p>
@@ -56,6 +61,7 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "hero_image_alt": "Screenshot of the Rodobens internal vehicle financing sales management system home screen",
     "about_title": "About the project",
     "about_p1": "Internal system built for the Rodobens group — Brazil’s largest Mercedes-Benz truck dealer, with over 70 years in the market and a national presence. The platform digitizes the vehicle financing journey from first customer contact through document issuance and management reporting.",
     "contribution_title": "My contribution",
@@ -63,6 +69,7 @@ const technologies = [
     "contribution_p2": "I performed a technical analysis of the legacy CRM (VTiger on Laravel), studying its business rules, integrations, and critical behaviors that had to be preserved. I contributed to solution architecture planning — technology choices, design patterns, cloud layout, and CI/CD pipelines — and supported integration design with Salesforce and banking systems for government rural financing programs. The work was strongly focused on security and LGPD compliance."
   },
   "br": {
+    "hero_image_alt": "Captura de tela da interface inicial do sistema interno Rodobens de gestão de financiamento de veículos",
     "about_title": "Sobre o projeto",
     "about_p1": "Sistema interno desenvolvido para o grupo Rodobens — maior vendedora de caminhões Mercedes-Benz do Brasil, com mais de 70 anos de mercado e presença nacional. A plataforma digitaliza o processo de financiamento de veículos, do primeiro contato com o cliente até a emissão de documentos e relatórios de gestão.",
     "contribution_title": "Minha contribuição",

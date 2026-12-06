@@ -1,60 +1,54 @@
-# Nuxt Starter Template
+# Portfólio — Darlan Prado
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+Site pessoal em **Nuxt 4**, **Nuxt UI 4** e **TypeScript**, com **@nuxtjs/i18n** (`prefix_except_default`, locale padrão `br`, inglês em `/us`). Traduções locais via blocos `<i18n>` nos SFCs.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+**Produção:** https://darlanprado.vercel.app
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## Stack
 
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-  </picture>
-</a>
+- Nuxt 4, Vue 3, TypeScript, Tailwind 4 (`@nuxt/ui`)
+- i18n (`br` / `us`), `@nuxt/image`, `nuxt-libras`
+- SEO: `@nuxtjs/sitemap`, `@nuxtjs/robots`
+- Observabilidade (opcional): Sentry (`NUXT_PUBLIC_SENTRY_DSN`), Vercel Web Analytics e Speed Insights (ativos em `preview`/`production` na Vercel)
 
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t github:nuxt-ui-templates/starter
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
-
-## Setup
-
-Make sure to install the dependencies:
+## Desenvolvimento
 
 ```bash
 pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
 pnpm dev
 ```
 
-## Production
+## Scripts
 
-Build the application for production:
+| Script | Descrição |
+|--------|-----------|
+| `pnpm dev` | Servidor de desenvolvimento |
+| `pnpm build` | Build de produção (Nitro) |
+| `pnpm preview` | Preview do build |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | `vue-tsc` via Nuxt |
 
-```bash
-pnpm build
-```
+## Esteira de deploy (GitHub + Vercel)
 
-Locally preview production build:
+1. **Pull request** → preview automático da Vercel.
+2. **Merge na `main`** → deploy de **desenvolvimento** (preview estável da `main`; alias manual `dev-darlanprado.vercel.app`).
+3. **Release** com tag `vX.Y.Z` (Release Please na `main`) → workflow `promote-production.yml` avança a branch **`production`** para o commit da tag → produção (após definir `production` como Production Branch na Vercel).
 
-```bash
-pnpm preview
-```
+A branch `production` deve existir antes do primeiro promote (criar uma vez a partir do commit `0b4ef38`). A tag legada `1.2.0` não usa prefixo `v`; releases novas seguem `v1.3.0`, `v1.4.0`, etc.
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+**CI (`.github/workflows/ci.yml`):** em PR e push na `main` — `pnpm install`, `lint`, `typecheck`, `build`; título do PR validado com Conventional Commits (`action-semantic-pull-request`).
+
+## Variáveis de ambiente (Vercel / local)
+
+| Variável | Uso |
+|----------|-----|
+| `VERCEL_ENV` | `production` / `preview` / `development` — analytics, Sentry environment |
+| `VERCEL_GIT_COMMIT_SHA` | Commit exposto em `/version` |
+| `NUXT_PUBLIC_SENTRY_DSN` | Ativa Sentry quando definido |
+| `SENTRY_AUTH_TOKEN` | Upload de source maps no build (opcional) |
+
+Endpoint de metadados: `GET /version` → `{ version, commit, env, builtAt }` (sem exibir no rodapé).
+
+## Commits
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`, `ci:`, `docs:`, …). O título do PR é validado no CI.

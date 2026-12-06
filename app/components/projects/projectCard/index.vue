@@ -48,14 +48,17 @@ if (links && links.length > 0) {
     :reverse
     :links="mylinks && mylinks.length ? mylinks : undefined"
   >
-    <img
+    <NuxtImg
       v-if="srcImage"
       :src="srcImage"
       width="320"
       height="364"
+      format="webp"
+      sizes="(max-width: 768px) 100vw, 320px"
+      loading="lazy"
       :alt="`Illustration ${title}`"
       class="w-full rounded-lg"
-    >
+    />
   </UPageCTA>
 </template>
 
