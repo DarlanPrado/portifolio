@@ -7,9 +7,10 @@ const { t } = useI18n({
 
 interface Props {
   title: string
+  subtitle?: string
 }
 
-const { title } = defineProps<Props>()
+const { title, subtitle } = defineProps<Props>()
 
 const headerLinks = computed(() => [
   {
@@ -25,6 +26,7 @@ const headerLinks = computed(() => [
 <template>
   <UPageHeader
     :title
+    :description="subtitle"
     :links="headerLinks"
   />
 </template>

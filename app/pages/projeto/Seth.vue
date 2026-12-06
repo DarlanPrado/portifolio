@@ -28,7 +28,7 @@ const technologies = [
       <UContainer>
         <UPageBody>
           <NuxtImg
-            class="aspect-2/1 w-full rounded-2xl object-cover"
+            class="w-full rounded-2xl"
             src="/projects/seth_total/home.png"
             :width="projectScreenshotDimensions.width"
             :height="projectScreenshotDimensions.height"

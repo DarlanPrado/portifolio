@@ -14,13 +14,29 @@ interface Props {
   description?: string
   reverse?: boolean
   srcImage?: string
+  imageAlt?: string
+  imageWidth?: number
+  imageHeight?: number
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   links?: Array<any>
   to?: string
   more?: string
 }
 
-const { title, description, reverse, srcImage, links, to, more } = defineProps<Props>()
+const {
+  title,
+  description,
+  reverse,
+  srcImage,
+  imageAlt,
+  imageWidth = projectScreenshotDimensions.width,
+  imageHeight = projectScreenshotDimensions.height,
+  links,
+  to,
+  more
+} = defineProps<Props>()
+
+const imgAlt = computed(() => imageAlt ?? `Illustration ${title}`)
 
 const mylinks = []
 
@@ -57,14 +73,14 @@ if (links && links.length > 0) {
     <NuxtImg
       v-if="srcImage"
       :src="srcImage"
-      :width="projectScreenshotDimensions.width"
-      :height="projectScreenshotDimensions.height"
+      :width="imageWidth"
+      :height="imageHeight"
       format="webp"
       :densities="projectScreenshotDensities"
       :sizes="projectCardImageSizes"
       loading="lazy"
-      :alt="`Illustration ${title}`"
-      class="aspect-2/1 w-full rounded-lg object-cover"
+      :alt="imgAlt"
+      class="w-full rounded-lg"
     />
   </UPageCTA>
 </template>

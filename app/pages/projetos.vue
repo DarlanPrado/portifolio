@@ -1,9 +1,16 @@
 <script setup lang="ts">
+import { hackingClubScreenshotDimensions } from '~/utils/nuxtImageSizes'
+
 const { t } = useI18n({
   useScope: 'local'
 })
 
 const localePath = useLocalePath()
+
+useSeoMeta({
+  title: () => t('seo_title'),
+  description: () => t('seo_description')
+})
 </script>
 
 <template>
@@ -13,24 +20,21 @@ const localePath = useLocalePath()
 
       <UPageBody>
         <ProjectsProjectCard
-          title="ResumePro"
-          reverse
-          :description="t('resume_pro_description')"
-          src-image="/projects/resume_pro/home.png"
-          :more="localePath('/projeto/resumepro')"
+          title="Crowsec"
+          :description="t('crowsec_description')"
+          to="https://app.crowsec.com.br/login"
+          :more="localePath('/projeto/crowsec')"
         />
         <ProjectsProjectCard
-          title="BashApp"
-          :description="t('bash_app_descriptrion')"
-          src-image="/projects/bash_app/home.png"
-          :more="localePath('/projeto/bashapp')"
-        />
-        <ProjectsProjectCard
-          title="Seth"
+          title="Hacking Club"
           reverse
-          :description="t('seth_total_description')"
-          src-image="/projects/seth_total/home.png"
-          :more="localePath('/projeto/seth')"
+          :description="t('hacking_club_description')"
+          src-image="/images/cases/hacking-club/painel.webp"
+          :image-width="hackingClubScreenshotDimensions.width"
+          :image-height="hackingClubScreenshotDimensions.height"
+          :image-alt="t('hacking_club_card_image_alt')"
+          to="https://app.hackingclub.com"
+          :more="localePath('/projeto/hacking-club')"
         />
         <ProjectsProjectCard
           title="Brasilcap"
@@ -45,6 +49,36 @@ const localePath = useLocalePath()
           src-image="/projects/rodobens/home.png"
           :more="localePath('/projeto/rodobens')"
         />
+        <ProjectsProjectCard
+          title="BashApp"
+          :description="t('bash_app_description')"
+          src-image="/projects/bash_app/home.png"
+          :more="localePath('/projeto/bashapp')"
+        />
+        <ProjectsProjectCard
+          title="Seth"
+          reverse
+          :description="t('seth_total_description')"
+          src-image="/projects/seth_total/home.png"
+          :more="localePath('/projeto/seth')"
+        />
+        <ProjectsProjectCard
+          title="nuxt-yup"
+          :description="t('nuxt_yup_description')"
+          :more="localePath('/biblioteca/nuxt-yup')"
+        />
+        <ProjectsProjectCard
+          title="nuxt-zod"
+          reverse
+          :description="t('nuxt_zod_description')"
+          :more="localePath('/biblioteca/nuxt-zod')"
+        />
+        <ProjectsProjectCard
+          title="ResumePro"
+          :description="t('resume_pro_description')"
+          src-image="/projects/resume_pro/home.png"
+          :more="localePath('/projeto/resumepro')"
+        />
       </UPageBody>
     </UContainer>
   </UPage>
@@ -54,22 +88,33 @@ const localePath = useLocalePath()
 {
   "us": {
     "title": "Projects",
-    "portifolio_description": "This is the same project you're working on; try it out in practice ;) .",
+    "seo_title": "Projects — Darlan Prado",
+    "seo_description": "Frontend case studies: Crowsec, Hacking Club, and other production work, plus personal projects.",
+    "crowsec_description": "HiSoft’s B2B platform for hands-on cybersecurity training for companies. I designed and owned the frontend architecture, in Nuxt and TypeScript, in front of a Laravel API.",
+    "hacking_club_description": "HiSoft’s B2C platform for learning hacking in practice. I worked on maintenance, bug fixes, and UX/UI and performance improvements.",
+    "hacking_club_card_image_alt": "Hacking Club dashboard showing the course in progress, a skills chart, and shortcuts to machines and challenges",
+    "nuxt_yup_description": "Official Nuxt module that brings Yup in with auto-imported useYup(), global messages, and typed extensions.",
+    "nuxt_zod_description": "Official Nuxt module that brings Zod into the app and Nitro, with useZod(), shared schemas, and request validation.",
     "resume_pro_description": "Tool for creating customized resumes.",
-    "bash_app_descriptrion": "A tool to control access for all clients to their respective contracted services, as well as providing access to usage reports and operational monitoring.",
+    "bash_app_description": "A tool to control access for all clients to their respective contracted services, as well as providing access to usage reports and operational monitoring.",
     "seth_total_description": "Financial management tool for businesses with invoice generator, PIX (Brazilian instant payment system), customer data cleansing, credit analysis, Serasa negative reporting, and billing automation.",
     "brasilcap_description": "Internal system for managing consortium sales, customer tracking, document issuance, and management reports.",
     "rodobens_description": "Internal system for managing vehicle financing sales, customer tracking, document issuance, and management reports."
   },
   "br": {
     "title": "Projetos",
-    "portifolio_description": "Tratase do mesmo projéto em que você está, teste na pratica seu uso ;) .",
-    "resume_pro_description": "Ferramenta para criação de curriculos personalizados.",
-    "bash_app_descriptrion": "Ferramenta para controlar o acesso de todos os clientes com os seus devidos serviços contratados, além de dar acesso ao relatório de uso, monitoramento operacional.",
-    "seth_total_description": "Ferramenta de gestão financeira para empresas com gerador de boleto, pix, higienização de clientes, analize de crédito negativação Serasa e automação de cobrança.",
+    "seo_title": "Projetos — Darlan Prado",
+    "seo_description": "Cases de frontend: Crowsec, Hacking Club e outros produtos em produção, além de projetos pessoais.",
+    "crowsec_description": "Plataforma B2B da HiSoft de treinamento prático em cibersegurança para empresas. Projetei e fui dono da arquitetura do frontend, em Nuxt e TypeScript, na frente de uma API em Laravel.",
+    "hacking_club_description": "Plataforma B2C da HiSoft para aprender hacking na prática. Atuei na manutenção, com correção de bugs e melhorias de UX/UI e de performance.",
+    "hacking_club_card_image_alt": "Painel do Hacking Club com o curso em andamento, o gráfico de habilidades e atalhos para máquinas e desafios",
+    "nuxt_yup_description": "Módulo oficial do Nuxt que integra o Yup com useYup() autoimportado, mensagens globais e extensões tipadas.",
+    "nuxt_zod_description": "Módulo oficial do Nuxt que integra o Zod no app e no Nitro, com useZod(), schemas compartilhados e validação de requests.",
+    "resume_pro_description": "Ferramenta para criação de currículos personalizados.",
+    "bash_app_description": "Ferramenta para controlar o acesso de todos os clientes com os seus devidos serviços contratados, além de dar acesso ao relatório de uso, monitoramento operacional.",
+    "seth_total_description": "Ferramenta de gestão financeira para empresas, com gerador de boleto, PIX, higienização de clientes, análise de crédito, negativação Serasa e automação de cobrança.",
     "brasilcap_description": "Sistema interno para gestão de vendas de consórcios, acompanhamento de clientes, emissão de documentos e relatórios gerenciais.",
     "rodobens_description": "Sistema interno para gestão de vendas de financiamentos de veículos, acompanhamento de clientes, emissão de documentos e relatórios gerenciais."
-
   }
 }
 </i18n>
