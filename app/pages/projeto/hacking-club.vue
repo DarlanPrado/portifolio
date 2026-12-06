@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CaseGalleryImage } from '~/components/CaseGallery.vue'
 import type { TechStackSlug } from '~/utils/techStack'
 
 const { t } = useI18n({
@@ -22,31 +23,36 @@ const screenshots = [
     src: '/images/cases/hacking-club/painel.webp',
     width: 2416,
     height: 1359,
-    altKey: 'img_painel_alt',
-    loading: 'eager' as const
+    altKey: 'img_painel_alt'
   },
   {
     src: '/images/cases/hacking-club/maquinas.webp',
     width: 2416,
     height: 1359,
-    altKey: 'img_maquinas_alt',
-    loading: 'lazy' as const
+    altKey: 'img_maquinas_alt'
   },
   {
     src: '/images/cases/hacking-club/trilha.webp',
     width: 2416,
     height: 1359,
-    altKey: 'img_trilha_alt',
-    loading: 'lazy' as const
+    altKey: 'img_trilha_alt'
   },
   {
     src: '/images/cases/hacking-club/aula.webp',
     width: 1552,
     height: 873,
-    altKey: 'img_aula_alt',
-    loading: 'lazy' as const
+    altKey: 'img_aula_alt'
   }
-]
+] as const
+
+const galleryImages = computed<CaseGalleryImage[]>(() =>
+  screenshots.map(shot => ({
+    src: shot.src,
+    width: shot.width,
+    height: shot.height,
+    alt: t(shot.altKey)
+  }))
+)
 </script>
 
 <template>
@@ -87,19 +93,8 @@ const screenshots = [
             </div>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
-          <div class="mx-4 mt-8 space-y-6">
-            <NuxtImg
-              v-for="shot in screenshots"
-              :key="shot.src"
-              class="w-full rounded-2xl"
-              :src="shot.src"
-              :width="shot.width"
-              :height="shot.height"
-              format="webp"
-              sizes="sm:100vw md:900px lg:1100px"
-              :alt="t(shot.altKey)"
-              :loading="shot.loading"
-            />
+          <div class="mx-4 mt-8">
+            <CaseGallery :images="galleryImages" />
           </div>
         </UPageBody>
       </UContainer>
