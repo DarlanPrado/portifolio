@@ -1,8 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "build": {
-    "env": {
-      "NUXT_TELEMETRY_DISABLED": "1"
-    }
-  }
-}
