@@ -196,7 +196,7 @@ const features = ref([
           variant="subtle"
           :links="[{
             label: t('interested_contact'),
-            to: 'mailto:darlanprado@gmail.com',
+            to: 'mailto:darlanprado.contact@gmail.com',
             trailingIcon: 'i-lucide-arrow-right',
             color: 'neutral'
           }]"
