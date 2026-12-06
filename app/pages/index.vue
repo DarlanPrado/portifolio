@@ -48,8 +48,8 @@ const openSourceModules = computed(() => [
   <div>
     <UContainer>
       <UPageHero
-        :title="t('hero_headline')"
-        :description="t('hero_subtitle')"
+        title="Darlan Prado"
+        :description="t('title_page')"
       />
       <GithubData />
       <UPageSection
@@ -59,9 +59,9 @@ const openSourceModules = computed(() => [
       >
         <div class="flex flex-col gap-10">
           <div>
-            <h3 class="mb-3 text-2xl font-semibold text-default">
+            <h2 class="mb-3 text-2xl font-semibold text-default">
               {{ t('stack_group_frontend') }}
-            </h3>
+            </h2>
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
               <div
                 id="nuxt"
@@ -103,9 +103,9 @@ const openSourceModules = computed(() => [
           </div>
 
           <div>
-            <h3 class="mb-3 text-2xl font-semibold text-default">
+            <h2 class="mb-3 text-2xl font-semibold text-default">
               {{ t('stack_group_backend') }}
-            </h3>
+            </h2>
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
               <div
                 id="node"
@@ -135,9 +135,9 @@ const openSourceModules = computed(() => [
           </div>
 
           <div>
-            <h3 class="mb-3 text-2xl font-semibold text-default">
+            <h2 class="mb-3 text-2xl font-semibold text-default">
               {{ t('stack_group_infra') }}
-            </h3>
+            </h2>
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
               <div
                 id="aws"
@@ -221,7 +221,7 @@ const openSourceModules = computed(() => [
           :description="t('project_description')"
           orientation="horizontal"
           :links="[{
-            label: t('project_cta'),
+            label: t('view_projects_cta'),
             to: localePath('projetos'),
             trailingIcon: 'i-lucide-arrow-right',
             color: 'neutral'
@@ -232,21 +232,41 @@ const openSourceModules = computed(() => [
               class="rounded-tl-2xl"
               src="/projects/brasilcap/home.png"
               alt="Brasilcap Project Home"
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
             />
             <NuxtImg
               class="rounded-tr-2xl"
               src="/projects/rodobens/home.png"
               alt="Rodobens Project Home"
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
             />
             <NuxtImg
               class="rounded-bl-2xl"
               src="/projects/bash_app/home.png"
               alt="Bash App Project Home"
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
             />
             <NuxtImg
               class="rounded-br-2xl"
               src="/projects/seth_total/home.png"
               alt="Seth Total Project Home"
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
             />
           </div>
         </UPageCTA>
@@ -258,7 +278,7 @@ const openSourceModules = computed(() => [
           variant="subtle"
           :links="[{
             label: t('interested_contact'),
-            to: 'mailto:darlanprado@gmail.com',
+            to: 'mailto:darlanprado.contact@gmail.com',
             trailingIcon: 'i-lucide-arrow-right',
             color: 'neutral'
           }]"
@@ -271,8 +291,7 @@ const openSourceModules = computed(() => [
 <i18n lang="json">
 {
   "us": {
-    "hero_headline": "Frontend developer — Vue 3 and Nuxt",
-    "hero_subtitle": "TypeScript day to day. Node, Nitro, Go, Laravel, and AWS as a plus.",
+    "title_page": "Fullstack Developer",
     "seo_title": "Darlan Prado — Vue 3 and Nuxt frontend developer",
     "seo_description": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus.",
     "title_section": "Main Stacks",
@@ -291,14 +310,13 @@ const openSourceModules = computed(() => [
     "open_source_github": "GitHub",
     "project_title": "Projects",
     "project_description": "Real production projects, including financial systems, administrative dashboards, and internal tools, focusing on performance, security, and scalability.",
-    "project_cta": "View projects",
     "interested_title": "Interested in working together?",
     "interested_description": "Feel free to reach out for collaborations, projects, or just a friendly chat about technology and development.",
-    "interested_contact": "Contact Me"
+    "interested_contact": "Contact Me",
+    "view_projects_cta": "View Projects"
   },
   "br": {
-    "hero_headline": "Frontend pleno em Vue 3 e Nuxt",
-    "hero_subtitle": "TypeScript no dia a dia. Node, Nitro, Go, Laravel e AWS como diferencial.",
+    "title_page": "Desenvolvedor Fullstack",
     "seo_title": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
     "seo_description": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial.",
     "title_section": "Principais Stacks",
@@ -317,10 +335,10 @@ const openSourceModules = computed(() => [
     "open_source_github": "GitHub",
     "project_title": "Projetos",
     "project_description": "Projetos reais em produção, incluindo sistemas financeiros, dashboards administrativos e ferramentas internas, com foco em performance, segurança e escalabilidade.",
-    "project_cta": "Ver projetos",
     "interested_title": "Interessado em trabalhar juntos?",
     "interested_description": "Sinta-se à vontade para entrar em contato para colaborações, projetos ou apenas um bate-papo amigável sobre tecnologia e desenvolvimento.",
-    "interested_contact": "Entre em contato"
+    "interested_contact": "Entre em contato",
+    "view_projects_cta": "Ver Projetos"
   }
 }
 </i18n>

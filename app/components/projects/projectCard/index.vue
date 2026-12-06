@@ -57,6 +57,8 @@ if (links && links.length > 0) {
       width="320"
       height="364"
       format="webp"
+      sizes="(max-width: 768px) 100vw, 320px"
+      loading="lazy"
       :alt="imgAlt"
       class="w-full rounded-lg"
     />

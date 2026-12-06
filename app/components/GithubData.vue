@@ -8,7 +8,7 @@ const { t } = useI18n({
   <UPageSection>
     <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
       <div class="flex flex-col items-center justify-center text-center">
-        <h3 class="text-primary-400 text-3xl font-semibold md:text-4xl">
+        <h3 class="text-primary-700 dark:text-primary-300 text-3xl font-semibold md:text-4xl">
           {{ t('stat_focus_value') }}
         </h3>
         <span class="mt-2 text-lg text-muted">
@@ -17,7 +17,7 @@ const { t } = useI18n({
       </div>
 
       <div class="flex flex-col items-center justify-center text-center">
-        <h3 class="text-primary-400 text-3xl font-semibold md:text-4xl">
+        <h3 class="text-primary-700 dark:text-primary-300 text-3xl font-semibold md:text-4xl">
           {{ t('stat_modules_value') }}
         </h3>
         <span class="mt-2 text-lg text-muted">
@@ -27,14 +27,14 @@ const { t } = useI18n({
 
       <div class="flex items-center justify-center">
         <div class="flex items-center">
-          <p class="text-primary-400 text-8xl">
+          <p class="text-primary-700 dark:text-primary-300 text-8xl">
             +
           </p>
         </div>
         <div>
-          <h3 class="text-primary-400 text-6xl text-center">
+          <h2 class="text-primary-700 dark:text-primary-300 text-6xl text-center">
             4 {{ t('years') }}
-          </h3>
+          </h2>
           <div class="flex justify-center">
             <span class="text-center text-xl text-muted">
               {{ t('experience') }}
