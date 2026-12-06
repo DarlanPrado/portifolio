@@ -105,32 +105,32 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
 <i18n lang="json">
 {
   "us": {
-    "subtitle": "HiSoft, Mar–Nov 2026",
+    "subtitle": "Crowsec EdTech, via HiSoft, Mar–Nov 2026",
     "about_title": "About the project",
-    "about_p1": "HiSoft’s B2C platform for learning hacking in practice.",
+    "about_p1": "Crowsec EdTech’s B2C platform for hands-on hacking practice.",
     "contribution_title": "My part",
-    "contribution_p1": "I worked on maintaining the platform, fixing bugs, and improving UX/UI and performance.",
+    "contribution_p1": "Through HiSoft, I worked on maintenance, fixing bugs and improving UX/UI and performance.",
     "platform_cta": "Open the platform",
     "img_painel_alt": "Hacking Club dashboard showing the course in progress, a skills chart, and shortcuts to machines and challenges",
     "img_maquinas_alt": "Hacking Club championship machines list, with cards showing difficulty, release date, and XP",
     "img_trilha_alt": "Security Essentials trail page on Hacking Club, with the lesson list and section progress",
     "img_aula_alt": "Lesson screen from the Security Essentials trail on Hacking Club, with the video player and the section list",
     "seo_title": "Hacking Club — Darlan Prado",
-    "seo_description": "HiSoft’s B2C platform for learning hacking in practice. Maintenance, bug fixes, and UX/UI and performance improvements."
+    "seo_description": "Crowsec EdTech’s B2C platform for hands-on hacking practice. Through HiSoft, I worked on maintenance, fixing bugs and improving UX/UI and performance."
   },
   "br": {
-    "subtitle": "HiSoft, mar–nov/2026",
+    "subtitle": "Crowsec EdTech, via HiSoft, mar–nov/2026",
     "about_title": "Sobre o projeto",
-    "about_p1": "Plataforma B2C da HiSoft para aprender hacking na prática.",
+    "about_p1": "Plataforma B2C da Crowsec EdTech para aprender hacking na prática.",
     "contribution_title": "Minha parte",
-    "contribution_p1": "Atuei na manutenção da plataforma, com correção de bugs e melhorias de UX/UI e de performance.",
+    "contribution_p1": "Pela HiSoft, atuei na manutenção, com correção de bugs e melhorias de UX/UI e de performance.",
     "platform_cta": "Acessar a plataforma",
     "img_painel_alt": "Painel do Hacking Club com o curso em andamento, o gráfico de habilidades e atalhos para máquinas e desafios",
     "img_maquinas_alt": "Lista de máquinas de campeonato do Hacking Club, com cards de dificuldade, data de lançamento e XP",
     "img_trilha_alt": "Página da trilha Security Essentials no Hacking Club, com a lista de aulas e o progresso da seção",
     "img_aula_alt": "Tela de aula da trilha Security Essentials no Hacking Club, com o player de vídeo e a lista da seção",
     "seo_title": "Hacking Club — Darlan Prado",
-    "seo_description": "Plataforma B2C da HiSoft para aprender hacking na prática. Manutenção, correção de bugs e melhorias de UX/UI e de performance."
+    "seo_description": "Plataforma B2C da Crowsec EdTech para aprender hacking na prática. Pela HiSoft, atuei na manutenção, com correção de bugs e melhorias de UX/UI e de performance."
   }
 }
 </i18n>
