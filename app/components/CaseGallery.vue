@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import {
+  caseGalleryModalImageSizes,
+  caseGalleryThumbnailSizes,
+  projectScreenshotDensities
+} from '~/utils/nuxtImageSizes'
+
 export interface CaseGalleryImage {
   src: string
   width: number
@@ -88,7 +94,8 @@ onBeforeUnmount(() => {
         :width="image.width"
         :height="image.height"
         format="webp"
-        sizes="(max-width: 640px) 100vw, 45vw"
+        :densities="projectScreenshotDensities"
+        :sizes="caseGalleryThumbnailSizes"
         alt=""
         loading="lazy"
         class="size-full object-cover transition duration-200 group-hover:scale-[1.02]"
@@ -123,7 +130,8 @@ onBeforeUnmount(() => {
             :width="activeImage.width"
             :height="activeImage.height"
             format="webp"
-            sizes="90vw"
+            :densities="projectScreenshotDensities"
+            :sizes="caseGalleryModalImageSizes"
             :alt="activeImage.alt"
             loading="eager"
           />

@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import {
+  projectDetailHeroImageSizes,
+  projectScreenshotDensities,
+  projectScreenshotDimensions
+} from '~/utils/nuxtImageSizes'
 import type { TechStackSlug } from '~/utils/techStack'
 
 const { t } = useI18n({
@@ -27,12 +32,13 @@ const technologies = [
       <UContainer>
         <UPageBody>
           <NuxtImg
-            class="rounded-2xl"
+            class="w-full rounded-2xl"
             src="/projects/bash_app/home.png"
-            width="1280"
-            height="720"
+            :width="projectScreenshotDimensions.width"
+            :height="projectScreenshotDimensions.height"
             format="webp"
-            sizes="(max-width: 768px) 100vw, 1024px"
+            :densities="projectScreenshotDensities"
+            :sizes="projectDetailHeroImageSizes"
             :alt="t('hero_image_alt')"
           />
           <div class="mx-4 space-y-8">

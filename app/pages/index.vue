@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import {
+  homeProjectsMosaicImageSizes,
+  projectScreenshotDensities,
+  projectScreenshotDimensions
+} from '~/utils/nuxtImageSizes'
+
 const { t } = useI18n({
   useScope: 'local'
 })
@@ -229,43 +235,47 @@ const openSourceModules = computed(() => [
         >
           <div class="grid grid-cols-2">
             <NuxtImg
-              class="rounded-tl-2xl"
+              class="w-full rounded-tl-2xl"
               src="/projects/brasilcap/home.png"
               alt="Brasilcap Project Home"
-              width="512"
-              height="364"
+              :width="projectScreenshotDimensions.width"
+              :height="projectScreenshotDimensions.height"
               format="webp"
-              sizes="(max-width: 768px) 50vw, 256px"
+              :densities="projectScreenshotDensities"
+              :sizes="homeProjectsMosaicImageSizes"
               loading="lazy"
             />
             <NuxtImg
-              class="rounded-tr-2xl"
+              class="w-full rounded-tr-2xl"
               src="/projects/rodobens/home.png"
               alt="Rodobens Project Home"
-              width="512"
-              height="364"
+              :width="projectScreenshotDimensions.width"
+              :height="projectScreenshotDimensions.height"
               format="webp"
-              sizes="(max-width: 768px) 50vw, 256px"
+              :densities="projectScreenshotDensities"
+              :sizes="homeProjectsMosaicImageSizes"
               loading="lazy"
             />
             <NuxtImg
-              class="rounded-bl-2xl"
+              class="w-full rounded-bl-2xl"
               src="/projects/bash_app/home.png"
               alt="Bash App Project Home"
-              width="512"
-              height="364"
+              :width="projectScreenshotDimensions.width"
+              :height="projectScreenshotDimensions.height"
               format="webp"
-              sizes="(max-width: 768px) 50vw, 256px"
+              :densities="projectScreenshotDensities"
+              :sizes="homeProjectsMosaicImageSizes"
               loading="lazy"
             />
             <NuxtImg
-              class="rounded-br-2xl"
+              class="w-full rounded-br-2xl"
               src="/projects/seth_total/home.png"
               alt="Seth Total Project Home"
-              width="512"
-              height="364"
+              :width="projectScreenshotDimensions.width"
+              :height="projectScreenshotDimensions.height"
               format="webp"
-              sizes="(max-width: 768px) 50vw, 256px"
+              :densities="projectScreenshotDensities"
+              :sizes="homeProjectsMosaicImageSizes"
               loading="lazy"
             />
           </div>

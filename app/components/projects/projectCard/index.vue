@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import {
+  projectCardImageSizes,
+  projectScreenshotDensities,
+  projectScreenshotDimensions
+} from '~/utils/nuxtImageSizes'
+
 const { t } = useI18n({
   useScope: 'local'
 })
@@ -9,13 +15,26 @@ interface Props {
   reverse?: boolean
   srcImage?: string
   imageAlt?: string
+  imageWidth?: number
+  imageHeight?: number
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   links?: Array<any>
   to?: string
   more?: string
 }
 
-const { title, description, reverse, srcImage, imageAlt, links, to, more } = defineProps<Props>()
+const {
+  title,
+  description,
+  reverse,
+  srcImage,
+  imageAlt,
+  imageWidth = projectScreenshotDimensions.width,
+  imageHeight = projectScreenshotDimensions.height,
+  links,
+  to,
+  more
+} = defineProps<Props>()
 
 const imgAlt = computed(() => imageAlt ?? `Illustration ${title}`)
 
@@ -54,10 +73,11 @@ if (links && links.length > 0) {
     <NuxtImg
       v-if="srcImage"
       :src="srcImage"
-      width="320"
-      height="364"
+      :width="imageWidth"
+      :height="imageHeight"
       format="webp"
-      sizes="(max-width: 768px) 100vw, 320px"
+      :densities="projectScreenshotDensities"
+      :sizes="projectCardImageSizes"
       loading="lazy"
       :alt="imgAlt"
       class="w-full rounded-lg"

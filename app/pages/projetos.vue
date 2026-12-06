@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { hackingClubScreenshotDimensions } from '~/utils/nuxtImageSizes'
+
 const { t } = useI18n({
   useScope: 'local'
 })
@@ -28,6 +30,8 @@ useSeoMeta({
           reverse
           :description="t('hacking_club_description')"
           src-image="/images/cases/hacking-club/painel.webp"
+          :image-width="hackingClubScreenshotDimensions.width"
+          :image-height="hackingClubScreenshotDimensions.height"
           :image-alt="t('hacking_club_card_image_alt')"
           to="https://app.hackingclub.com"
           :more="localePath('/projeto/hacking-club')"
