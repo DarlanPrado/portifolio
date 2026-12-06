@@ -48,6 +48,10 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-01-15',
 
+  nitro: {
+    compressPublicAssets: true
+  },
+
   eslint: {
     config: {
       stylistic: {
@@ -65,6 +69,10 @@ export default defineNuxtConfig({
         'no-missing-references': 'off'
       }
     }
+  },
+
+  icon: {
+    serverBundle: 'remote'
   },
 
   image: {

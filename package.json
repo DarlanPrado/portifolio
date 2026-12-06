@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "NUXT_TELEMETRY_DISABLED=1 nuxt build",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
+    "postinstall": "NUXT_TELEMETRY_DISABLED=1 nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck"
   },
