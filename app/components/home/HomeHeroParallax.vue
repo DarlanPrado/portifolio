@@ -142,26 +142,13 @@ onBeforeUnmount(() => {
       >
         <NuxtLink
           v-for="(item, cardIndex) in row"
-          :key="`${item.route}-${item.kind === 'image' ? item.src : 'brand'}-${cardIndex}`"
+          :key="`${item.route}-${item.src}-${cardIndex}`"
           :to="cardTo(item)"
-          class="pointer-events-auto group relative block w-[9.5rem] shrink-0 overflow-hidden rounded-xl border border-default/60 bg-elevated/80 shadow-lg transition duration-200 hover:border-primary/40 sm:w-[13.5rem] md:w-[15rem]"
+          class="pointer-events-auto group relative block w-[9.5rem] shrink-0 overflow-hidden rounded-xl border border-default/70 bg-elevated/90 shadow-lg ring-1 ring-white/10 transition duration-200 hover:border-primary/40 hover:ring-primary/30 dark:ring-white/15 sm:w-[13.5rem] md:w-[15rem]"
           tabindex="-1"
         >
           <div
-            v-if="item.kind === 'brand'"
-            class="flex aspect-[16/10] flex-col items-center justify-center gap-2 bg-gradient-to-br from-primary/20 via-elevated to-default/40 p-4"
-          >
-            <UIcon
-              name="i-lucide-shield"
-              class="size-8 text-primary sm:size-10"
-            />
-            <span class="text-center text-sm font-semibold text-default sm:text-base">
-              {{ item.title }}
-            </span>
-          </div>
-          <div
-            v-else
-            class="relative aspect-[16/10] bg-default/30"
+            class="relative aspect-[16/10] bg-default/40 ring-1 ring-inset ring-white/10"
           >
             <NuxtImg
               :src="item.src"
@@ -173,6 +160,7 @@ onBeforeUnmount(() => {
               :sizes="homeHeroParallaxCardSizes"
               :loading="imageLoading(rowIndex, cardIndex)"
               class="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+              :class="item.boost ? 'brightness-[1.14] contrast-[1.05] saturate-[1.05]' : 'brightness-[1.03]'"
             />
           </div>
           <span
