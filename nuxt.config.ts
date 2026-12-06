@@ -48,6 +48,16 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-01-15',
 
+  htmlValidator: {
+    logLevel: 'warning',
+    options: {
+      rules: {
+        // Reka UI Select portals content; id is not present in static prerender HTML
+        'no-missing-references': 'off'
+      }
+    }
+  },
+
   eslint: {
     config: {
       stylistic: {
