@@ -10,7 +10,8 @@ useHead(() => ({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    { rel: 'icon', href: '/favicon.ico' }
+    { rel: 'icon', href: '/favicon.ico' },
+    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }
   ],
   htmlAttrs: {
     lang: locale.value === 'br' ? 'pt-BR' : 'en-US'
@@ -75,7 +76,10 @@ useSeoMeta({
           variant="ghost"
         />
         <!-- VLibras: plugin instancia Widget uma vez — v-if quebrava ao remontar; v-show só oculta o markup [vw] -->
-        <VLibras v-show="isPtBr" :aria-hidden="!isPtBr" />
+        <VLibras
+          v-show="isPtBr"
+          :aria-hidden="!isPtBr"
+        />
       </template>
     </UFooter>
   </UApp>
@@ -85,7 +89,7 @@ useSeoMeta({
 {
   "us": {
     "projects": "Projects",
-    "createdBy": "Built with",
+    "createdBy": "Made by",
     "seoTitle": "Darlan Prado - Fullstack Developer",
     "seoDescription": "Fullstack developer focused on scalable, high-performance web applications with Nuxt.js, Node.js, and AWS."
   },

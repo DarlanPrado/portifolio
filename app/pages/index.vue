@@ -39,9 +39,9 @@ const features = ref([
       >
         <div class="flex flex-col gap-10">
           <div>
-            <h3 class="mb-3 text-2xl font-semibold text-default">
+            <h2 class="mb-3 text-2xl font-semibold text-default">
               {{ t('stack_group_frontend') }}
-            </h3>
+            </h2>
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
               <div
                 id="nuxt"
@@ -83,9 +83,9 @@ const features = ref([
           </div>
 
           <div>
-            <h3 class="mb-3 text-2xl font-semibold text-default">
+            <h2 class="mb-3 text-2xl font-semibold text-default">
               {{ t('stack_group_backend') }}
-            </h3>
+            </h2>
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
               <div
                 id="node"
@@ -115,9 +115,9 @@ const features = ref([
           </div>
 
           <div>
-            <h3 class="mb-3 text-2xl font-semibold text-default">
+            <h2 class="mb-3 text-2xl font-semibold text-default">
               {{ t('stack_group_infra') }}
-            </h3>
+            </h2>
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
               <div
                 id="aws"
@@ -159,33 +159,53 @@ const features = ref([
           :description="t('project_description')"
           orientation="horizontal"
           :links="[{
-            label: 'Ver Projetos',
+            label: t('view_projects_cta'),
             to: localePath('projetos'),
             trailingIcon: 'i-lucide-arrow-right',
             color: 'neutral'
           }]"
         >
           <div class="grid grid-cols-2">
-            <img
+            <NuxtImg
               class="rounded-tl-2xl"
               src="/projects/brasilcap/home.png"
               alt="Brasilcap Project Home"
-            >
-            <img
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
+            />
+            <NuxtImg
               class="rounded-tr-2xl"
               src="/projects/rodobens/home.png"
               alt="Rodobens Project Home"
-            >
-            <img
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
+            />
+            <NuxtImg
               class="rounded-bl-2xl"
               src="/projects/bash_app/home.png"
               alt="Bash App Project Home"
-            >
-            <img
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
+            />
+            <NuxtImg
               class="rounded-br-2xl"
               src="/projects/seth_total/home.png"
               alt="Seth Total Project Home"
-            >
+              width="512"
+              height="364"
+              format="webp"
+              sizes="(max-width: 768px) 50vw, 256px"
+              loading="lazy"
+            />
           </div>
         </UPageCTA>
       </UPageSection>
@@ -222,7 +242,8 @@ const features = ref([
     "project_description": "Real production projects, including financial systems, administrative dashboards, and internal tools, focusing on performance, security, and scalability.",
     "interested_title": "Interested in working together?",
     "interested_description": "Feel free to reach out for collaborations, projects, or just a friendly chat about technology and development.",
-    "interested_contact": "Contact Me"
+    "interested_contact": "Contact Me",
+    "view_projects_cta": "View Projects"
   },
   "br": {
     "title_page": "Desenvolvedor Fullstack",
@@ -238,7 +259,8 @@ const features = ref([
     "project_description": "Projetos reais em produção, incluindo sistemas financeiros, dashboards administrativos e ferramentas internas, com foco em performance, segurança e escalabilidade.",
     "interested_title": "Interessado em trabalhar juntos?",
     "interested_description": "Sinta-se à vontade para entrar em contato para colaborações, projetos ou apenas um bate-papo amigável sobre tecnologia e desenvolvimento.",
-    "interested_contact": "Entre em contato"
+    "interested_contact": "Entre em contato",
+    "view_projects_cta": "Ver Projetos"
   }
 }
 </i18n>

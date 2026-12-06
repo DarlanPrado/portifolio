@@ -17,12 +17,6 @@ const cards = computed(() => [
     <UContainer>
       <UPageHeader :title="t('title')" />
       <UPageBody>
-        <!-- <uPageCTA  title="nuxt-yup" /> -->
-        <!-- <librariesItemCard
-          title="nuxt-yup"
-          description="Validação de formulários no Nuxt.js com Yup"
-          nuxtModule
-        /> -->
         <UPageGrid>
           <UPageCard
             v-for="(card, index) in cards"
