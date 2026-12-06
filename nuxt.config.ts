@@ -48,12 +48,6 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-01-15',
 
-  nitro: {
-    compressPublicAssets: true
-  },
-
-  telemetry: false,
-
   eslint: {
     config: {
       stylistic: {
@@ -61,20 +55,6 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
-  },
-
-  htmlValidator: {
-    logLevel: 'warning',
-    options: {
-      rules: {
-        // Reka UI Select portals content; id is not present in static prerender HTML
-        'no-missing-references': 'off'
-      }
-    }
-  },
-
-  icon: {
-    serverBundle: 'remote'
   },
 
   image: {

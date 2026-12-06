@@ -49,9 +49,7 @@ useSeoMeta({
           color="neutral"
           variant="ghost"
         />
-        <ClientOnly>
-          <LangSwitcher />
-        </ClientOnly>
+        <LangSwitcher />
       </template>
     </UHeader>
 
