@@ -52,6 +52,8 @@ export default defineNuxtConfig({
     compressPublicAssets: true
   },
 
+  telemetry: false,
+
   eslint: {
     config: {
       stylistic: {
