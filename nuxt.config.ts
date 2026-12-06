@@ -19,6 +19,12 @@ export default defineNuxtConfig({
     ...(enableVercelInsights ? ['@vercel/analytics/nuxt', '@vercel/speed-insights/nuxt'] as const : [])
   ],
 
+  $production: {
+    image: {
+      provider: 'vercel'
+    }
+  },
+
   devtools: {
     enabled: true
   },

@@ -8,13 +8,16 @@ interface Props {
   description?: string
   reverse?: boolean
   srcImage?: string
+  imageAlt?: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   links?: Array<any>
   to?: string
   more?: string
 }
 
-const { title, description, reverse, srcImage, links, to, more } = defineProps<Props>()
+const { title, description, reverse, srcImage, imageAlt, links, to, more } = defineProps<Props>()
+
+const imgAlt = computed(() => imageAlt ?? `Illustration ${title}`)
 
 const mylinks = []
 
@@ -56,7 +59,7 @@ if (links && links.length > 0) {
       format="webp"
       sizes="(max-width: 768px) 100vw, 320px"
       loading="lazy"
-      :alt="`Illustration ${title}`"
+      :alt="imgAlt"
       class="w-full rounded-lg"
     />
   </UPageCTA>
