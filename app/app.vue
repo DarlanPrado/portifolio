@@ -1,6 +1,8 @@
 <script setup>
 const { t, locale } = useI18n({ useScope: 'local' })
 
+const appConfig = useAppConfig()
+
 const isPtBr = computed(() => locale.value === 'br')
 
 const localePath = useLocalePath()
@@ -34,12 +36,32 @@ useSeoMeta({
           <NuxtLink :to="localePath('projetos')">
             {{ t('projects') }}
           </NuxtLink>
+          <NuxtLink :to="localePath('bibliotecas')">
+            {{ t('libraries') }}
+          </NuxtLink>
         </div>
       </template>
 
       <template #right>
         <UColorModeButton />
 
+        <UButton
+          v-if="appConfig.cv?.enabled"
+          :to="localePath('/cv/darlan-prado-cv.pdf')"
+          target="_blank"
+          :label="t('downloadCv')"
+          icon="i-lucide-file-down"
+          color="neutral"
+          variant="ghost"
+        />
+        <UButton
+          to="https://linkedin.com/in/darlan-prado"
+          target="_blank"
+          icon="i-simple-icons-linkedin"
+          aria-label="LinkedIn"
+          color="neutral"
+          variant="ghost"
+        />
         <UButton
           to="https://github.com/DarlanPrado"
           target="_blank"
@@ -67,6 +89,14 @@ useSeoMeta({
 
       <template #right>
         <UButton
+          to="https://linkedin.com/in/darlan-prado"
+          target="_blank"
+          icon="i-simple-icons-linkedin"
+          aria-label="LinkedIn"
+          color="neutral"
+          variant="ghost"
+        />
+        <UButton
           to="https://github.com/DarlanPrado"
           target="_blank"
           icon="i-simple-icons-github"
@@ -75,7 +105,10 @@ useSeoMeta({
           variant="ghost"
         />
         <!-- VLibras: plugin instancia Widget uma vez — v-if quebrava ao remontar; v-show só oculta o markup [vw] -->
-        <VLibras v-show="isPtBr" :aria-hidden="!isPtBr" />
+        <VLibras
+          v-show="isPtBr"
+          :aria-hidden="!isPtBr"
+        />
       </template>
     </UFooter>
   </UApp>
@@ -85,15 +118,19 @@ useSeoMeta({
 {
   "us": {
     "projects": "Projects",
+    "libraries": "Libraries",
+    "downloadCv": "Download CV",
     "createdBy": "Built with",
-    "seoTitle": "Darlan Prado - Fullstack Developer",
-    "seoDescription": "Fullstack developer focused on scalable, high-performance web applications with Nuxt.js, Node.js, and AWS."
+    "seoTitle": "Darlan Prado — Vue 3 and Nuxt frontend developer",
+    "seoDescription": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus."
   },
   "br": {
     "projects": "Projetos",
+    "libraries": "Bibliotecas",
+    "downloadCv": "Baixar CV",
     "createdBy": "Criado por",
-    "seoTitle": "Darlan Prado - Desenvolvedor Fullstack",
-    "seoDescription": "Desenvolvedor Fullstack especializado em criar aplicações web escaláveis e de alta performance utilizando tecnologias modernas como Nuxt.js, Node.js e AWS."
+    "seoTitle": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
+    "seoDescription": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial."
   }
 }
 </i18n>

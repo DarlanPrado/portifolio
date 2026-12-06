@@ -5,11 +5,16 @@ const { t } = useI18n({
 
 const localePath = useLocalePath()
 
+useSeoMeta({
+  title: () => t('seo_title'),
+  description: () => t('seo_description')
+})
+
 const features = ref([
   {
     title: 'Frontend',
     description: t('frontend_description'),
-    icon: 'i-simple-icons-react'
+    icon: 'i-simple-icons-vuedotjs'
   },
   {
     title: 'Backend',
@@ -19,7 +24,22 @@ const features = ref([
   {
     title: t('devops_title'),
     description: t('devops_description'),
-    icon: 'i-simple-icons-react'
+    icon: 'i-simple-icons-docker'
+  }
+])
+
+const openSourceModules = computed(() => [
+  {
+    name: 'nuxt-yup',
+    description: t('open_source_nuxt_yup'),
+    page: localePath('/biblioteca/nuxt-yup'),
+    repo: 'https://github.com/DarlanPrado/nuxt-yup'
+  },
+  {
+    name: 'nuxt-zod',
+    description: t('open_source_nuxt_zod'),
+    page: localePath('/biblioteca/nuxt-zod'),
+    repo: 'https://github.com/DarlanPrado/nuxt-zod'
   }
 ])
 </script>
@@ -28,8 +48,8 @@ const features = ref([
   <div>
     <UContainer>
       <UPageHero
-        title="Darlan Prado"
-        :description="t('title_page')"
+        :title="t('hero_headline')"
+        :description="t('hero_subtitle')"
       />
       <GithubData />
       <UPageSection
@@ -153,39 +173,81 @@ const features = ref([
           </div>
         </div>
       </UPageSection>
+
+      <UPageSection
+        id="open-source"
+        :title="t('open_source_title')"
+        :description="t('open_source_intro')"
+      >
+        <div class="flex flex-col gap-6">
+          <UCard
+            v-for="mod in openSourceModules"
+            :key="mod.name"
+          >
+            <template #header>
+              <h3 class="text-lg font-semibold text-default">
+                {{ mod.name }}
+              </h3>
+            </template>
+            <p class="text-muted">
+              {{ mod.description }}
+            </p>
+            <template #footer>
+              <div class="flex flex-wrap gap-2">
+                <UButton
+                  :to="mod.page"
+                  :label="t('open_source_learn_more')"
+                  color="neutral"
+                  variant="outline"
+                  trailing-icon="i-lucide-arrow-right"
+                />
+                <UButton
+                  :to="mod.repo"
+                  target="_blank"
+                  :label="t('open_source_github')"
+                  icon="i-simple-icons-github"
+                  color="neutral"
+                  variant="ghost"
+                />
+              </div>
+            </template>
+          </UCard>
+        </div>
+      </UPageSection>
+
       <UPageSection>
         <UPageCTA
           :title="t('project_title')"
           :description="t('project_description')"
           orientation="horizontal"
           :links="[{
-            label: 'Ver Projetos',
+            label: t('project_cta'),
             to: localePath('projetos'),
             trailingIcon: 'i-lucide-arrow-right',
             color: 'neutral'
           }]"
         >
           <div class="grid grid-cols-2">
-            <img
+            <NuxtImg
               class="rounded-tl-2xl"
               src="/projects/brasilcap/home.png"
               alt="Brasilcap Project Home"
-            >
-            <img
+            />
+            <NuxtImg
               class="rounded-tr-2xl"
               src="/projects/rodobens/home.png"
               alt="Rodobens Project Home"
-            >
-            <img
+            />
+            <NuxtImg
               class="rounded-bl-2xl"
               src="/projects/bash_app/home.png"
               alt="Bash App Project Home"
-            >
-            <img
+            />
+            <NuxtImg
               class="rounded-br-2xl"
               src="/projects/seth_total/home.png"
               alt="Seth Total Project Home"
-            >
+            />
           </div>
         </UPageCTA>
       </UPageSection>
@@ -209,7 +271,10 @@ const features = ref([
 <i18n lang="json">
 {
   "us": {
-    "title_page": "Fullstack Developer",
+    "hero_headline": "Frontend developer — Vue 3 and Nuxt",
+    "hero_subtitle": "TypeScript day to day. Node, Nitro, Go, Laravel, and AWS as a plus.",
+    "seo_title": "Darlan Prado — Vue 3 and Nuxt frontend developer",
+    "seo_description": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus.",
     "title_section": "Main Stacks",
     "stack_group_frontend": "Frontend",
     "stack_group_backend": "Backend",
@@ -218,14 +283,24 @@ const features = ref([
     "backend_description": "Creation and integration of APIs, data management, and business logic with a focus on security, scalability, and best architectural practices.",
     "devops_title": "DevOps / Tools",
     "devops_description": "Automation of deployment, versioning, CI/CD, and optimization of the development environment to ensure efficiency and reliability in projects.",
+    "open_source_title": "Open source",
+    "open_source_intro": "Official modules in the Nuxt ecosystem.",
+    "open_source_nuxt_yup": "Official Nuxt module that brings Yup into the app, with auto-imported useYup(), global messages, and typed extensions.",
+    "open_source_nuxt_zod": "Official Nuxt module that brings Zod into the app and Nitro, with useZod(), shared schemas, and request validation.",
+    "open_source_learn_more": "Learn more",
+    "open_source_github": "GitHub",
     "project_title": "Projects",
     "project_description": "Real production projects, including financial systems, administrative dashboards, and internal tools, focusing on performance, security, and scalability.",
+    "project_cta": "View projects",
     "interested_title": "Interested in working together?",
     "interested_description": "Feel free to reach out for collaborations, projects, or just a friendly chat about technology and development.",
     "interested_contact": "Contact Me"
   },
   "br": {
-    "title_page": "Desenvolvedor Fullstack",
+    "hero_headline": "Frontend pleno em Vue 3 e Nuxt",
+    "hero_subtitle": "TypeScript no dia a dia. Node, Nitro, Go, Laravel e AWS como diferencial.",
+    "seo_title": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
+    "seo_description": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial.",
     "title_section": "Principais Stacks",
     "stack_group_frontend": "Frontend",
     "stack_group_backend": "Backend",
@@ -234,8 +309,15 @@ const features = ref([
     "backend_description": "Criação e integração de APIs, gerenciamento de dados e lógica de negócio com foco em segurança, escalabilidade e boas práticas de arquitetura.",
     "devops_title": "DevOps / Ferramentas",
     "devops_description": "Automação de deploy, versionamento, CI/CD, e otimização de ambiente de desenvolvimento para garantir eficiência e confiabilidade nos projetos.",
+    "open_source_title": "Open source",
+    "open_source_intro": "Módulos oficiais do ecossistema Nuxt.",
+    "open_source_nuxt_yup": "Módulo oficial do Nuxt que integra o Yup à aplicação, com useYup() autoimportado, mensagens globais e extensões tipadas.",
+    "open_source_nuxt_zod": "Módulo oficial do Nuxt que integra o Zod no app e no Nitro, com useZod(), schemas compartilhados e validação de requests.",
+    "open_source_learn_more": "Saiba mais",
+    "open_source_github": "GitHub",
     "project_title": "Projetos",
     "project_description": "Projetos reais em produção, incluindo sistemas financeiros, dashboards administrativos e ferramentas internas, com foco em performance, segurança e escalabilidade.",
+    "project_cta": "Ver projetos",
     "interested_title": "Interessado em trabalhar juntos?",
     "interested_description": "Sinta-se à vontade para entrar em contato para colaborações, projetos ou apenas um bate-papo amigável sobre tecnologia e desenvolvimento.",
     "interested_contact": "Entre em contato"

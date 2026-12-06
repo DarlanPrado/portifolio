@@ -13,7 +13,10 @@ export const TECH_STACK_SLUGS = [
   'docker',
   'jenkins',
   'grafana',
-  'gitlab'
+  'gitlab',
+  'yup',
+  'zod',
+  'nitro'
 ] as const
 
 export type TechStackSlug = (typeof TECH_STACK_SLUGS)[number]
@@ -36,5 +39,8 @@ export const TECH_STACK_META: Record<
   docker: { label: 'Docker', icon: 'i-logos-docker-icon' },
   jenkins: { label: 'Jenkins', icon: 'i-logos-jenkins' },
   grafana: { label: 'Grafana', icon: 'i-logos-grafana' },
-  gitlab: { label: 'GitLab', icon: 'i-logos-gitlab-icon' }
+  gitlab: { label: 'GitLab', icon: 'i-logos-gitlab-icon' },
+  yup: { label: 'Yup', icon: 'i-simple-icons-yup' },
+  zod: { label: 'Zod', icon: 'i-simple-icons-zod' },
+  nitro: { label: 'Nitro', icon: 'i-simple-icons-nuxtdotjs' }
 }
