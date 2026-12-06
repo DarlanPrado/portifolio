@@ -29,3 +29,7 @@ export const caseGalleryThumbnailSizes = 'xs:100vw sm:50vw md:50vw lg:50vw xl:64
 
 /** CaseGallery modal (up to ~1024–1280px slot; 2× DPR → ~2400w). */
 export const caseGalleryModalImageSizes = 'xs:100vw sm:90vw md:90vw lg:90vw xl:1280px'
+
+/** Home hero parallax project cards (~300–360px slot at desktop). */
+export const homeHeroParallaxCardSizes
+  = '(max-width: 640px) 45vw, (max-width: 1024px) 32vw, 320px'
