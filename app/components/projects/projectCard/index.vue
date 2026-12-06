@@ -8,13 +8,16 @@ interface Props {
   description?: string
   reverse?: boolean
   srcImage?: string
+  imageAlt?: string
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   links?: Array<any>
   to?: string
   more?: string
 }
 
-const { title, description, reverse, srcImage, links, to, more } = defineProps<Props>()
+const { title, description, reverse, srcImage, imageAlt, links, to, more } = defineProps<Props>()
+
+const imgAlt = computed(() => imageAlt ?? `Illustration ${title}`)
 
 const mylinks = []
 
@@ -48,14 +51,15 @@ if (links && links.length > 0) {
     :reverse
     :links="mylinks && mylinks.length ? mylinks : undefined"
   >
-    <img
+    <NuxtImg
       v-if="srcImage"
       :src="srcImage"
       width="320"
       height="364"
-      :alt="`Illustration ${title}`"
+      format="webp"
+      :alt="imgAlt"
       class="w-full rounded-lg"
-    >
+    />
   </UPageCTA>
 </template>
 

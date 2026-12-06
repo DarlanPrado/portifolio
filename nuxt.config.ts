@@ -10,6 +10,12 @@ export default defineNuxtConfig({
     '@nuxtjs/mdc'
   ],
 
+  $production: {
+    image: {
+      provider: 'vercel'
+    }
+  },
+
   devtools: {
     enabled: true
   },
@@ -49,5 +55,9 @@ export default defineNuxtConfig({
         br: '/projeto'
       }
     }
+  },
+
+  image: {
+    provider: 'ipx'
   }
 })
