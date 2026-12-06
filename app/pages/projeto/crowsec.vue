@@ -78,7 +78,7 @@ const platformUrl = 'https://app.crowsec.com.br/login'
 <i18n lang="json">
 {
   "us": {
-    "subtitle": "HiSoft, Mar–Jun 2026",
+    "subtitle": "HiSoft, Mar–Nov 2026",
     "about_title": "About the project",
     "about_p1": "A B2B platform for hands-on cybersecurity training for companies, with learning tracks, hands-on challenges, publicly verifiable certificates, and a manager dashboard for teams and licenses. Multi-tenant, with student, manager, and admin roles.",
     "contribution_title": "My part",
@@ -93,7 +93,7 @@ const platformUrl = 'https://app.crowsec.com.br/login'
     "seo_description": "HiSoft’s B2B platform for hands-on cybersecurity training. Frontend architecture in Nuxt and TypeScript, with a Nitro BFF in front of a Laravel API."
   },
   "br": {
-    "subtitle": "HiSoft, mar–jun/2026",
+    "subtitle": "HiSoft, mar–nov/2026",
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma B2B de treinamento prático em cibersegurança para empresas, com trilhas, desafios hands-on, certificados com validação pública e um painel do gestor para times e licenças. Multi-tenant, com perfis de aluno, gestor e admin.",
     "contribution_title": "Minha parte",
