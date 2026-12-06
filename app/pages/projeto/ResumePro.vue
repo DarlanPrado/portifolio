@@ -24,20 +24,25 @@ const technologies = [
           <NuxtImg
             class="rounded-2xl"
             src="/projects/resume_pro/home.png"
+            width="1280"
+            height="720"
+            format="webp"
+            sizes="(max-width: 768px) 100vw, 1024px"
+            :alt="t('hero_image_alt')"
           />
           <div class="mx-4 space-y-8">
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('about_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('about_p1') }}</p>
               </div>
             </section>
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('contribution_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('contribution_p1') }}</p>
               </div>
@@ -53,12 +58,14 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "hero_image_alt": "Screenshot of the ResumePro résumé builder application home screen with live preview",
     "about_title": "About the project",
     "about_p1": "Personal tool to simplify building professional résumés. Users fill in a form with their information, see a live preview, and download the final PDF in one click — without wrestling with complex editors or manual formatting.",
     "contribution_title": "My contribution",
     "contribution_p1": "Project built from scratch on my own, using Nuxt, Vue, TypeScript, Tailwind, and Pinia. I implemented real-time preview as data changes on screen, and automatic PDF generation when the form is complete. It was a project to explore and consolidate the frontend stack in practice."
   },
   "br": {
+    "hero_image_alt": "Captura de tela da interface inicial do ResumePro para criação de currículos com pré-visualização",
     "about_title": "Sobre o projeto",
     "about_p1": "Ferramenta pessoal criada para simplificar a criação de currículos profissionais. O usuário preenche um formulário com suas informações, visualiza o resultado em tempo real e baixa o PDF final com um clique — sem precisar lidar com editores complexos ou formatação manual.",
     "contribution_title": "Minha contribuição",

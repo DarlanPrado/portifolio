@@ -9,14 +9,14 @@ const { t } = useI18n({
     <div class="grid grid-cols-3">
       <div class="flex items-center justify-center">
         <div class="flex items-center">
-          <p class="text-primary-400 text-8xl">
+          <p class="text-primary-700 dark:text-primary-300 text-8xl">
             +
           </p>
         </div>
         <div>
-          <h3 class="text-primary-400 text-6xl text-center">
+          <h2 class="text-primary-700 dark:text-primary-300 text-6xl text-center">
             30
-          </h3>
+          </h2>
           <div class="flex justify-center">
             <span class="text-center text-xl">
               {{ t('projects') }}
@@ -27,14 +27,14 @@ const { t } = useI18n({
 
       <div class="flex items-center justify-center">
         <div class="flex items-center">
-          <p class="text-primary-400 text-8xl">
+          <p class="text-primary-700 dark:text-primary-300 text-8xl">
             +
           </p>
         </div>
         <div>
-          <h3 class="text-primary-400 text-6xl text-center">
+          <h2 class="text-primary-700 dark:text-primary-300 text-6xl text-center">
             300
-          </h3>
+          </h2>
           <div class="flex justify-center">
             <span class="text-center text-xl">
               Commits
@@ -45,14 +45,14 @@ const { t } = useI18n({
 
       <div class="flex items-center justify-center">
         <div class="flex items-center">
-          <p class="text-primary-400 text-8xl">
+          <p class="text-primary-700 dark:text-primary-300 text-8xl">
             +
           </p>
         </div>
         <div>
-          <h3 class="text-primary-400 text-6xl text-center">
+          <h2 class="text-primary-700 dark:text-primary-300 text-6xl text-center">
             4 {{ t('years') }}
-          </h3>
+          </h2>
           <div class="flex justify-center">
             <span class="text-center text-xl">
               {{ t('experience') }}
