@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import {
+  projectCardImageSizes,
+  projectScreenshotDensities,
+  projectScreenshotDimensions
+} from '~/utils/nuxtImageSizes'
+
 const { t } = useI18n({
   useScope: 'local'
 })
@@ -51,13 +57,14 @@ if (links && links.length > 0) {
     <NuxtImg
       v-if="srcImage"
       :src="srcImage"
-      width="320"
-      height="364"
+      :width="projectScreenshotDimensions.width"
+      :height="projectScreenshotDimensions.height"
       format="webp"
-      sizes="(max-width: 768px) 100vw, 320px"
+      :densities="projectScreenshotDensities"
+      :sizes="projectCardImageSizes"
       loading="lazy"
       :alt="`Illustration ${title}`"
-      class="w-full rounded-lg"
+      class="aspect-2/1 w-full rounded-lg object-cover"
     />
   </UPageCTA>
 </template>
