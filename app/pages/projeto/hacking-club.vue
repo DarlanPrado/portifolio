@@ -89,7 +89,7 @@ const screenshots = [
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
           <div class="mx-4 mt-8 space-y-6">
             <NuxtImg
-              v-for="(shot, index) in screenshots"
+              v-for="shot in screenshots"
               :key="shot.src"
               class="w-full rounded-2xl"
               :src="shot.src"
