@@ -105,7 +105,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
 <i18n lang="json">
 {
   "us": {
-    "subtitle": "HiSoft, Mar–Jun 2026",
+    "subtitle": "HiSoft, Mar–Nov 2026",
     "about_title": "About the project",
     "about_p1": "HiSoft’s B2C platform for learning hacking in practice.",
     "contribution_title": "My part",
@@ -119,7 +119,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
     "seo_description": "HiSoft’s B2C platform for learning hacking in practice. Maintenance, bug fixes, and UX/UI and performance improvements."
   },
   "br": {
-    "subtitle": "HiSoft, mar–jun/2026",
+    "subtitle": "HiSoft, mar–nov/2026",
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma B2C da HiSoft para aprender hacking na prática.",
     "contribution_title": "Minha parte",
