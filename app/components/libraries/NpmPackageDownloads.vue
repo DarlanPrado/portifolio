@@ -45,7 +45,7 @@ const showDownloads = computed(() => {
     target="_blank"
     rel="noopener noreferrer"
     :aria-label="t('npm_downloads_aria', { count: compactCount, package: packageName })"
-    class="mt-2 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default"
+    class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-default"
   >
     <UIcon
       name="i-lucide-download"

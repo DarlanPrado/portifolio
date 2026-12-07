@@ -225,7 +225,10 @@ const openSourceModules = computed(() => [
             <p class="text-muted">
               {{ mod.description }}
             </p>
-            <LibrariesNpmPackageDownloads :package-name="mod.name" />
+            <LibrariesNpmPackageDownloads
+              :package-name="mod.name"
+              class="mt-2"
+            />
             <template #footer>
               <div class="flex flex-wrap gap-2">
                 <UButton

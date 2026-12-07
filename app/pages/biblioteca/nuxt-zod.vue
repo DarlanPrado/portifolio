@@ -38,10 +38,6 @@ const resourceLinks = computed(() => [
   <UPage class="flex flex-col">
     <UContainer>
       <LibrariesModuleDetailsHeader title="nuxt-zod" />
-      <LibrariesNpmPackageDownloads
-        package-name="nuxt-zod"
-        class="mt-2 px-4 sm:px-6 lg:px-8"
-      />
 
       <UContainer>
         <UPageBody>
@@ -75,7 +71,11 @@ const resourceLinks = computed(() => [
                   variant="outline"
                 />
               </div>
-              <p class="mt-4 font-mono text-sm text-muted">
+              <LibrariesNpmPackageDownloads
+                package-name="nuxt-zod"
+                class="mt-4"
+              />
+              <p class="mt-3 font-mono text-sm text-muted">
                 npx nuxi@latest module add nuxt-zod
               </p>
             </section>
