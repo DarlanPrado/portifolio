@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
 
