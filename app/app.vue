@@ -130,7 +130,7 @@ useSocialSeo({
     "libraries": "Libraries",
     "downloadCv": "Download CV",
     "createdBy": "Made by",
-    "seoTitle": "Darlan Prado — Vue 3 and Nuxt frontend developer",
+    "seoTitle": "Darlan Prado — Fullstack developer",
     "seoDescription": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus.",
     "ogImageAlt": "Darlan Prado, web developer"
   },
@@ -139,7 +139,7 @@ useSocialSeo({
     "libraries": "Bibliotecas",
     "downloadCv": "Baixar CV",
     "createdBy": "Criado por",
-    "seoTitle": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
+    "seoTitle": "Darlan Prado — Desenvolvedor Fullstack",
     "seoDescription": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial.",
     "ogImageAlt": "Darlan Prado, desenvolvedor web"
   }

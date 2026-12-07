@@ -303,7 +303,7 @@ const openSourceModules = computed(() => [
 {
   "us": {
     "title_page": "Fullstack Developer",
-    "seo_title": "Darlan Prado — Vue 3 and Nuxt frontend developer",
+    "seo_title": "Darlan Prado — Fullstack developer",
     "seo_description": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus.",
     "og_image_alt": "Darlan Prado, web developer",
     "title_section": "Main Stacks",
@@ -329,7 +329,7 @@ const openSourceModules = computed(() => [
   },
   "br": {
     "title_page": "Desenvolvedor Fullstack",
-    "seo_title": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
+    "seo_title": "Darlan Prado — Desenvolvedor Fullstack",
     "seo_description": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial.",
     "og_image_alt": "Darlan Prado, desenvolvedor web",
     "title_section": "Principais Stacks",
