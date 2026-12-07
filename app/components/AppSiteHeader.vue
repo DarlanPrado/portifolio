@@ -50,15 +50,15 @@ const desktopNavUi = {
     >
       <NuxtLink
         :to="localePath('/')"
-        class="focus-visible:outline-primary shrink-0 rounded-full px-2 py-1 text-sm font-semibold tracking-tight text-default transition-colors hover:text-highlighted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        :aria-label="t('brandHomeAria')"
+        class="focus-visible:outline-primary flex shrink-0 items-center gap-2 rounded-lg py-0.5 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
-        <span class="hidden sm:inline">Darlan Prado</span>
-        <span class="sm:hidden">
-          <span class="sr-only">Darlan Prado</span>
-          <span
-            aria-hidden="true"
-            class="font-bold"
-          >DP</span>
+        <span
+          aria-hidden="true"
+          class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white"
+        >DP</span>
+        <span class="hidden text-sm font-semibold tracking-tight text-default sm:inline">
+          Darlan Prado
         </span>
       </NuxtLink>
 
@@ -192,6 +192,7 @@ const desktopNavUi = {
 <i18n lang="json">
 {
   "us": {
+    "brandHomeAria": "Darlan Prado, home",
     "home": "Home",
     "projects": "Projects",
     "libraries": "Libraries",
@@ -201,6 +202,7 @@ const desktopNavUi = {
     "menu": "Menu"
   },
   "br": {
+    "brandHomeAria": "Darlan Prado, início",
     "home": "Início",
     "projects": "Projetos",
     "libraries": "Bibliotecas",
