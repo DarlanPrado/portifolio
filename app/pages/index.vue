@@ -37,13 +37,13 @@ const features = ref([
 
 const openSourceModules = computed(() => [
   {
-    name: 'nuxt-yup',
+    name: 'nuxt-yup' as const,
     description: t('open_source_nuxt_yup'),
     page: localePath('/biblioteca/nuxt-yup'),
     repo: 'https://github.com/DarlanPrado/nuxt-yup'
   },
   {
-    name: 'nuxt-zod',
+    name: 'nuxt-zod' as const,
     description: t('open_source_nuxt_zod'),
     page: localePath('/biblioteca/nuxt-zod'),
     repo: 'https://github.com/DarlanPrado/nuxt-zod'
@@ -225,6 +225,10 @@ const openSourceModules = computed(() => [
             <p class="text-muted">
               {{ mod.description }}
             </p>
+            <LibrariesNpmPackageDownloads
+              :package-name="mod.name"
+              class="mt-2"
+            />
             <template #footer>
               <div class="flex flex-wrap gap-2">
                 <UButton

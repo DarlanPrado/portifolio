@@ -70,7 +70,11 @@ const resourceLinks = computed(() => [
                   variant="outline"
                 />
               </div>
-              <p class="mt-4 font-mono text-sm text-muted">
+              <LibrariesNpmPackageDownloads
+                package-name="nuxt-yup"
+                class="mt-4"
+              />
+              <p class="mt-3 font-mono text-sm text-muted">
                 npx nuxi@latest module add nuxt-yup
               </p>
             </section>
