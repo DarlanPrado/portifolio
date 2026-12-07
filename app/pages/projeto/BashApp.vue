@@ -69,6 +69,7 @@ provideCaseGallery(galleryImages)
           <div class="mx-4 mt-8">
             <CaseGallery />
           </div>
+          <ProjectsProjectNextCase />
         </UPageBody>
       </UContainer>
     </UContainer>
