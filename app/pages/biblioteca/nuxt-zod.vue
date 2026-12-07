@@ -5,6 +5,12 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
+})
+
 const technologies = [
   'nuxt',
   'typescript',
@@ -80,6 +86,9 @@ const resourceLinks = computed(() => [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "nuxt-zod — Darlan Prado",
+    "seo_description": "Official Nuxt module that brings Zod into the app and Nitro, with useZod(), shared schemas, and request validation.",
+    "og_image_alt": "Darlan Prado, web developer",
     "about_title": "About the module",
     "about_p1": "Official Nuxt module that brings Zod into the app with auto-imported composables, a $zod plugin, and first-class server-side support via Nitro.",
     "features_title": "What it solves",
@@ -89,6 +98,9 @@ const resourceLinks = computed(() => [
     "link_nuxt_module": "Nuxt module"
   },
   "br": {
+    "seo_title": "nuxt-zod — Darlan Prado",
+    "seo_description": "Módulo oficial do Nuxt que integra o Zod no app e no Nitro, com useZod(), schemas compartilhados e validação de requests.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "about_title": "Sobre o módulo",
     "about_p1": "Módulo oficial do Nuxt que traz o Zod para a aplicação, com composables autoimportados, plugin $zod e suporte de primeira classe no servidor via Nitro.",
     "features_title": "O que resolve",

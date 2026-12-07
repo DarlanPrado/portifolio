@@ -3,22 +3,30 @@ const { t, locale } = useI18n({ useScope: 'local' })
 
 const isPtBr = computed(() => locale.value === 'br')
 
-useHead(() => ({
-  meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1' }
-  ],
+const i18nHead = useLocaleHead({
+  seo: true,
+  dir: true,
+  lang: true
+})
+
+useHead({
+  meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
   link: [
     { rel: 'icon', href: '/favicon.ico' },
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }
-  ],
-  htmlAttrs: {
-    lang: locale.value === 'br' ? 'pt-BR' : 'en-US'
-  }
+  ]
+})
+
+useHead(() => ({
+  htmlAttrs: i18nHead.value.htmlAttrs,
+  link: i18nHead.value.link,
+  meta: i18nHead.value.meta
 }))
 
-useSeoMeta({
+useSocialSeo({
   title: () => t('seoTitle'),
-  description: () => t('seoDescription')
+  description: () => t('seoDescription'),
+  ogImageAlt: () => t('ogImageAlt')
 })
 </script>
 
@@ -70,13 +78,15 @@ useSeoMeta({
 {
   "us": {
     "createdBy": "Made by",
-    "seoTitle": "Darlan Prado — Vue 3 and Nuxt frontend developer",
-    "seoDescription": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus."
+    "seoTitle": "Darlan Prado — Fullstack developer",
+    "seoDescription": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus.",
+    "ogImageAlt": "Darlan Prado, web developer"
   },
   "br": {
     "createdBy": "Criado por",
-    "seoTitle": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
-    "seoDescription": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial."
+    "seoTitle": "Darlan Prado — Desenvolvedor Fullstack",
+    "seoDescription": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial.",
+    "ogImageAlt": "Darlan Prado, desenvolvedor web"
   }
 }
 </i18n>

@@ -5,9 +5,10 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
-useSeoMeta({
+useSocialSeo({
   title: () => t('seo_title'),
-  description: () => t('seo_description')
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
 })
 
 const technologies = [
@@ -90,7 +91,8 @@ const platformUrl = 'https://app.crowsec.com.br/login'
     "bullet_seo": "SEO for public pages: robots.txt, llms.txt, and link previews with Open Graph.",
     "platform_cta": "Open the platform",
     "seo_title": "Crowsec — Darlan Prado",
-    "seo_description": "Crowsec EdTech's B2B platform for hands-on cybersecurity training. Through HiSoft, I designed the frontend architecture in Nuxt and TypeScript, with a Nitro BFF in front of a Laravel API."
+    "seo_description": "Crowsec EdTech's B2B platform for hands-on cybersecurity training. Through HiSoft, I designed the frontend architecture in Nuxt and TypeScript, with a Nitro BFF in front of a Laravel API.",
+    "og_image_alt": "Darlan Prado, web developer"
   },
   "br": {
     "subtitle": "Crowsec EdTech, via HiSoft, mar–nov/2026",
@@ -105,7 +107,8 @@ const platformUrl = 'https://app.crowsec.com.br/login'
     "bullet_seo": "SEO das páginas públicas: robots.txt, llms.txt e preview de link com Open Graph.",
     "platform_cta": "Acessar a plataforma",
     "seo_title": "Crowsec — Darlan Prado",
-    "seo_description": "Plataforma B2B da Crowsec EdTech de treinamento prático em cibersegurança. Pela HiSoft, projetei a arquitetura do frontend em Nuxt e TypeScript, com BFF no Nitro na frente de uma API em Laravel."
+    "seo_description": "Plataforma B2B da Crowsec EdTech de treinamento prático em cibersegurança. Pela HiSoft, projetei a arquitetura do frontend em Nuxt e TypeScript, com BFF no Nitro na frente de uma API em Laravel.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web"
   }
 }
 </i18n>
