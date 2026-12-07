@@ -26,8 +26,8 @@ async function onCopy() {
 </script>
 
 <template>
-  <p class="mt-4 flex items-center gap-1 font-mono text-sm text-muted">
-    <span class="min-w-0 flex-1 break-all">{{ command }}</span>
+  <p class="mt-4 inline-flex max-w-full flex-wrap items-center gap-1 font-mono text-sm text-muted">
+    <span class="break-all">{{ command }}</span>
     <UTooltip :text="actionLabel">
       <UButton
         type="button"
