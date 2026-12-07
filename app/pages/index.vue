@@ -54,11 +54,7 @@ const openSourceModules = computed(() => [
 <template>
   <div>
     <UContainer>
-      <UPageHero
-        title="Darlan Prado"
-        :description="t('title_page')"
-      />
-      <GithubData />
+      <HomeHero />
       <UPageSection
         id="stacks"
         :title="t('title_section')"
@@ -74,37 +70,49 @@ const openSourceModules = computed(() => [
                 id="nuxt"
                 class="scroll-mt-28"
               >
-                <TechCardNuxt />
+                <HomeTechCard3DEffect>
+                  <TechCardNuxt />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="vue"
                 class="scroll-mt-28"
               >
-                <TechCardVue />
+                <HomeTechCard3DEffect>
+                  <TechCardVue />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="typescript"
                 class="scroll-mt-28"
               >
-                <TechCardTypeScript />
+                <HomeTechCard3DEffect>
+                  <TechCardTypeScript />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="tailwind"
                 class="scroll-mt-28"
               >
-                <TechCardTailwind />
+                <HomeTechCard3DEffect>
+                  <TechCardTailwind />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="pinia"
                 class="scroll-mt-28"
               >
-                <TechCardPinia />
+                <HomeTechCard3DEffect>
+                  <TechCardPinia />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="vuetify"
                 class="scroll-mt-28"
               >
-                <TechCardVuetify />
+                <HomeTechCard3DEffect>
+                  <TechCardVuetify />
+                </HomeTechCard3DEffect>
               </div>
             </div>
           </div>
@@ -118,25 +126,33 @@ const openSourceModules = computed(() => [
                 id="node"
                 class="scroll-mt-28"
               >
-                <TechCardNode />
+                <HomeTechCard3DEffect>
+                  <TechCardNode />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="php"
                 class="scroll-mt-28"
               >
-                <TechCardPhp />
+                <HomeTechCard3DEffect>
+                  <TechCardPhp />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="laravel"
                 class="scroll-mt-28"
               >
-                <TechCardLaravel />
+                <HomeTechCard3DEffect>
+                  <TechCardLaravel />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="golang"
                 class="scroll-mt-28"
               >
-                <TechCardGolang />
+                <HomeTechCard3DEffect>
+                  <TechCardGolang />
+                </HomeTechCard3DEffect>
               </div>
             </div>
           </div>
@@ -150,31 +166,41 @@ const openSourceModules = computed(() => [
                 id="aws"
                 class="scroll-mt-28"
               >
-                <TechCardAws />
+                <HomeTechCard3DEffect>
+                  <TechCardAws />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="docker"
                 class="scroll-mt-28"
               >
-                <TechCardDocker />
+                <HomeTechCard3DEffect>
+                  <TechCardDocker />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="jenkins"
                 class="scroll-mt-28"
               >
-                <TechCardJenkins />
+                <HomeTechCard3DEffect>
+                  <TechCardJenkins />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="grafana"
                 class="scroll-mt-28"
               >
-                <TechCardGrafana />
+                <HomeTechCard3DEffect>
+                  <TechCardGrafana />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="gitlab"
                 class="scroll-mt-28"
               >
-                <TechCardGitlab />
+                <HomeTechCard3DEffect>
+                  <TechCardGitlab />
+                </HomeTechCard3DEffect>
               </div>
             </div>
           </div>
