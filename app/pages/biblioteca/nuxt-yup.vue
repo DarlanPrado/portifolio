@@ -70,9 +70,7 @@ const resourceLinks = computed(() => [
                   variant="outline"
                 />
               </div>
-              <p class="mt-4 font-mono text-sm text-muted">
-                npx nuxi@latest module add nuxt-yup
-              </p>
+              <CopyCommand command="npx nuxi@latest module add nuxt-yup" />
             </section>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
