@@ -7,9 +7,10 @@ const { t } = useI18n({
 
 const localePath = useLocalePath()
 
-useSeoMeta({
+useSocialSeo({
   title: () => t('seo_title'),
-  description: () => t('seo_description')
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
 })
 </script>
 
@@ -90,6 +91,7 @@ useSeoMeta({
     "title": "Projects",
     "seo_title": "Projects — Darlan Prado",
     "seo_description": "Frontend case studies: Crowsec, Hacking Club, and other production work, plus personal projects.",
+    "og_image_alt": "Darlan Prado, web developer",
     "crowsec_description": "Crowsec EdTech’s B2B platform for hands-on cybersecurity training for companies. Through HiSoft, I designed and owned the frontend architecture, in Nuxt and TypeScript, in front of a Laravel API.",
     "hacking_club_description": "Crowsec EdTech’s B2C platform for hands-on hacking practice. Through HiSoft, I worked on maintenance, fixing bugs and improving UX/UI and performance.",
     "hacking_club_card_image_alt": "Hacking Club dashboard showing the course in progress, a skills chart, and shortcuts to machines and challenges",
@@ -105,6 +107,7 @@ useSeoMeta({
     "title": "Projetos",
     "seo_title": "Projetos — Darlan Prado",
     "seo_description": "Cases de frontend: Crowsec, Hacking Club e outros produtos em produção, além de projetos pessoais.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "crowsec_description": "Plataforma B2B da Crowsec EdTech de treinamento prático em cibersegurança para empresas. Pela HiSoft, projetei e fui dono da arquitetura do frontend, em Nuxt e TypeScript, na frente de uma API em Laravel.",
     "hacking_club_description": "Plataforma B2C da Crowsec EdTech para aprender hacking na prática. Pela HiSoft, atuei na manutenção, com correção de bugs e melhorias de UX/UI e de performance.",
     "hacking_club_card_image_alt": "Painel do Hacking Club com o curso em andamento, o gráfico de habilidades e atalhos para máquinas e desafios",

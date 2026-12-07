@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import {
-  projectDetailHeroImageSizes,
-  projectScreenshotDensities,
-  projectScreenshotDimensions
-} from '~/utils/nuxtImageSizes'
+import type { CaseGalleryImage } from '~/components/CaseGallery.vue'
+import { projectScreenshotDimensions } from '~/utils/nuxtImageSizes'
 import type { TechStackSlug } from '~/utils/techStack'
 
 const { t } = useI18n({
   useScope: 'local'
+})
+
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
 })
 
 const technologies = [
@@ -18,6 +21,17 @@ const technologies = [
   'laravel',
   'aws'
 ] as const satisfies readonly TechStackSlug[]
+
+const galleryImages = computed<CaseGalleryImage[]>(() => [
+  {
+    src: '/projects/seth_total/home.png',
+    width: projectScreenshotDimensions.width,
+    height: projectScreenshotDimensions.height,
+    alt: t('hero_image_alt')
+  }
+])
+
+provideCaseGallery(galleryImages)
 </script>
 
 <template>
@@ -27,16 +41,7 @@ const technologies = [
 
       <UContainer>
         <UPageBody>
-          <NuxtImg
-            class="w-full rounded-2xl"
-            src="/projects/seth_total/home.png"
-            :width="projectScreenshotDimensions.width"
-            :height="projectScreenshotDimensions.height"
-            format="webp"
-            :densities="projectScreenshotDensities"
-            :sizes="projectDetailHeroImageSizes"
-            :alt="t('hero_image_alt')"
-          />
+          <ProjectsProjectCover />
           <div class="mx-4 space-y-8">
             <section>
               <h2 class="mb-3 text-2xl font-semibold text-default">
@@ -57,6 +62,9 @@ const technologies = [
             </section>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
+          <div class="mx-4 mt-8">
+            <CaseGallery />
+          </div>
           <ProjectsProjectNextCase />
         </UPageBody>
       </UContainer>
@@ -67,6 +75,9 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "Seth — Darlan Prado",
+    "seo_description": "Financial management tool for businesses with invoice generator, PIX (Brazilian instant payment system), customer data cleansing, credit analysis, Serasa negative reporting, and billing automation.",
+    "og_image_alt": "Darlan Prado, web developer",
     "hero_image_alt": "Screenshot of the Seth financial management platform home screen for billing and collections",
     "about_title": "About the project",
     "about_p1": "Financial management platform for small and medium businesses that need to bill, collect, and control finances in one place. It covers the full cycle — from credit checks with Serasa through collections automation via WhatsApp, SMS, email, and voice bots, plus issuance of bank slips, PIX, card payments, and invoices.",
@@ -75,6 +86,9 @@ const technologies = [
     "contribution_p2": "I also took over a discontinued mobile app — with no prior React Native experience, I reviewed the app, fixed issues, and published to both stores (App Store and Google Play), including push notifications. The app initially drove adoption from over 10% of existing customers. Within three months, I helped turn Seth into a public product, reaching 200+ registered companies while we kept shipping improvements."
   },
   "br": {
+    "seo_title": "Seth — Darlan Prado",
+    "seo_description": "Ferramenta de gestão financeira para empresas, com gerador de boleto, PIX, higienização de clientes, análise de crédito, negativação Serasa e automação de cobrança.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "hero_image_alt": "Captura de tela da interface inicial da plataforma Seth de gestão financeira e cobrança",
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma de gestão financeira voltada para pequenas e médias empresas que precisam cobrar, receber e controlar o financeiro em um só lugar. Cobre o ciclo completo — da análise de crédito junto ao Serasa até negativação, automação de cobranças via WhatsApp, SMS, e-mail e robô de voz, além de emissão de boletos, PIX, cartão e notas fiscais.",

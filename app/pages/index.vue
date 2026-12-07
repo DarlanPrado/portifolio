@@ -11,9 +11,10 @@ const { t } = useI18n({
 
 const localePath = useLocalePath()
 
-useSeoMeta({
+useSocialSeo({
   title: () => t('seo_title'),
-  description: () => t('seo_description')
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
 })
 
 const features = ref([
@@ -53,11 +54,7 @@ const openSourceModules = computed(() => [
 <template>
   <div>
     <UContainer>
-      <UPageHero
-        title="Darlan Prado"
-        :description="t('title_page')"
-      />
-      <GithubData />
+      <HomeHero />
       <UPageSection
         id="stacks"
         :title="t('title_section')"
@@ -73,37 +70,49 @@ const openSourceModules = computed(() => [
                 id="nuxt"
                 class="scroll-mt-28"
               >
-                <TechCardNuxt />
+                <HomeTechCard3DEffect>
+                  <TechCardNuxt />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="vue"
                 class="scroll-mt-28"
               >
-                <TechCardVue />
+                <HomeTechCard3DEffect>
+                  <TechCardVue />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="typescript"
                 class="scroll-mt-28"
               >
-                <TechCardTypeScript />
+                <HomeTechCard3DEffect>
+                  <TechCardTypeScript />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="tailwind"
                 class="scroll-mt-28"
               >
-                <TechCardTailwind />
+                <HomeTechCard3DEffect>
+                  <TechCardTailwind />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="pinia"
                 class="scroll-mt-28"
               >
-                <TechCardPinia />
+                <HomeTechCard3DEffect>
+                  <TechCardPinia />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="vuetify"
                 class="scroll-mt-28"
               >
-                <TechCardVuetify />
+                <HomeTechCard3DEffect>
+                  <TechCardVuetify />
+                </HomeTechCard3DEffect>
               </div>
             </div>
           </div>
@@ -117,25 +126,33 @@ const openSourceModules = computed(() => [
                 id="node"
                 class="scroll-mt-28"
               >
-                <TechCardNode />
+                <HomeTechCard3DEffect>
+                  <TechCardNode />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="php"
                 class="scroll-mt-28"
               >
-                <TechCardPhp />
+                <HomeTechCard3DEffect>
+                  <TechCardPhp />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="laravel"
                 class="scroll-mt-28"
               >
-                <TechCardLaravel />
+                <HomeTechCard3DEffect>
+                  <TechCardLaravel />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="golang"
                 class="scroll-mt-28"
               >
-                <TechCardGolang />
+                <HomeTechCard3DEffect>
+                  <TechCardGolang />
+                </HomeTechCard3DEffect>
               </div>
             </div>
           </div>
@@ -149,31 +166,41 @@ const openSourceModules = computed(() => [
                 id="aws"
                 class="scroll-mt-28"
               >
-                <TechCardAws />
+                <HomeTechCard3DEffect>
+                  <TechCardAws />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="docker"
                 class="scroll-mt-28"
               >
-                <TechCardDocker />
+                <HomeTechCard3DEffect>
+                  <TechCardDocker />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="jenkins"
                 class="scroll-mt-28"
               >
-                <TechCardJenkins />
+                <HomeTechCard3DEffect>
+                  <TechCardJenkins />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="grafana"
                 class="scroll-mt-28"
               >
-                <TechCardGrafana />
+                <HomeTechCard3DEffect>
+                  <TechCardGrafana />
+                </HomeTechCard3DEffect>
               </div>
               <div
                 id="gitlab"
                 class="scroll-mt-28"
               >
-                <TechCardGitlab />
+                <HomeTechCard3DEffect>
+                  <TechCardGitlab />
+                </HomeTechCard3DEffect>
               </div>
             </div>
           </div>
@@ -302,8 +329,9 @@ const openSourceModules = computed(() => [
 {
   "us": {
     "title_page": "Fullstack Developer",
-    "seo_title": "Darlan Prado — Vue 3 and Nuxt frontend developer",
+    "seo_title": "Darlan Prado — Fullstack developer",
     "seo_description": "Frontend developer focused on Vue 3, Nuxt, and TypeScript. Author of the official nuxt-yup and nuxt-zod modules, with Node, Nitro, Go, Laravel, and AWS as a plus.",
+    "og_image_alt": "Darlan Prado, web developer",
     "title_section": "Main Stacks",
     "stack_group_frontend": "Frontend",
     "stack_group_backend": "Backend",
@@ -327,8 +355,9 @@ const openSourceModules = computed(() => [
   },
   "br": {
     "title_page": "Desenvolvedor Fullstack",
-    "seo_title": "Darlan Prado — Desenvolvedor frontend Vue 3 e Nuxt",
+    "seo_title": "Darlan Prado — Desenvolvedor Fullstack",
     "seo_description": "Frontend pleno em Vue 3, Nuxt e TypeScript. Autor dos módulos oficiais nuxt-yup e nuxt-zod, com Node, Nitro, Go, Laravel e AWS como diferencial.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "title_section": "Principais Stacks",
     "stack_group_frontend": "Frontend",
     "stack_group_backend": "Backend",

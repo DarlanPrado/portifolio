@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import {
-  projectDetailHeroImageSizes,
-  projectScreenshotDensities,
-  projectScreenshotDimensions
-} from '~/utils/nuxtImageSizes'
+import type { CaseGalleryImage } from '~/components/CaseGallery.vue'
+import { projectScreenshotDimensions } from '~/utils/nuxtImageSizes'
 import type { TechStackSlug } from '~/utils/techStack'
 
 const { t } = useI18n({
   useScope: 'local'
+})
+
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
 })
 
 const technologies = [
@@ -17,6 +20,17 @@ const technologies = [
   'gitlab',
   'docker'
 ] as const satisfies readonly TechStackSlug[]
+
+const galleryImages = computed<CaseGalleryImage[]>(() => [
+  {
+    src: '/projects/brasilcap/home.png',
+    width: projectScreenshotDimensions.width,
+    height: projectScreenshotDimensions.height,
+    alt: t('hero_image_alt')
+  }
+])
+
+provideCaseGallery(galleryImages)
 </script>
 
 <template>
@@ -26,16 +40,7 @@ const technologies = [
 
       <UContainer>
         <UPageBody>
-          <NuxtImg
-            class="w-full rounded-2xl"
-            src="/projects/brasilcap/home.png"
-            :width="projectScreenshotDimensions.width"
-            :height="projectScreenshotDimensions.height"
-            format="webp"
-            :densities="projectScreenshotDensities"
-            :sizes="projectDetailHeroImageSizes"
-            :alt="t('hero_image_alt')"
-          />
+          <ProjectsProjectCover />
           <div class="mx-4 space-y-8">
             <section>
               <h2 class="mb-3 text-2xl font-semibold text-default">
@@ -56,6 +61,9 @@ const technologies = [
             </section>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
+          <div class="mx-4 mt-8">
+            <CaseGallery />
+          </div>
           <ProjectsProjectNextCase />
         </UPageBody>
       </UContainer>
@@ -66,6 +74,9 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "Brasilcap — Darlan Prado",
+    "seo_description": "Internal system for managing consortium sales, customer tracking, document issuance, and management reports.",
+    "og_image_alt": "Darlan Prado, web developer",
     "hero_image_alt": "Screenshot of the Brasilcap internal capitalization bond sales management system home screen",
     "about_title": "About the project",
     "about_p1": "Internal system built for one of Brazil’s largest capitalization companies — linked to Banco do Brasil, with over 15 million customers and R$6.4 billion in revenue in 2023. The platform centralizes management of capitalization bond sales, customer follow-up, document issuance, and management reporting for the sales force.",
@@ -74,6 +85,9 @@ const technologies = [
     "contribution_p2": "One of the most sensitive phases was leading development of the core integration between Brasilcap and Núclea — infrastructure that processes financial transactions and records operations for the market. This required extra care around data flow, security, consistency, and communication between systems."
   },
   "br": {
+    "seo_title": "Brasilcap — Darlan Prado",
+    "seo_description": "Sistema interno para gestão de vendas de consórcios, acompanhamento de clientes, emissão de documentos e relatórios gerenciais.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "hero_image_alt": "Captura de tela da interface inicial do sistema interno Brasilcap de gestão de vendas de consórcios",
     "about_title": "Sobre o projeto",
     "about_p1": "Sistema interno desenvolvido para uma das maiores empresas de capitalização do Brasil — vinculada ao Banco do Brasil, com mais de 15 milhões de clientes e R$ 6,4 bilhões em faturamento em 2023. A plataforma centraliza a gestão de vendas de títulos de capitalização, acompanhamento de clientes, emissão de documentos e geração de relatórios gerenciais para a força de vendas.",

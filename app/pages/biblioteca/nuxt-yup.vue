@@ -5,6 +5,12 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
+})
+
 const technologies = [
   'nuxt',
   'typescript',
@@ -79,6 +85,9 @@ const resourceLinks = computed(() => [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "nuxt-yup — Darlan Prado",
+    "seo_description": "Official Nuxt module that brings Yup in with auto-imported useYup(), global messages, and typed extensions.",
+    "og_image_alt": "Darlan Prado, web developer",
     "about_title": "About the module",
     "about_p1": "Official Nuxt module that brings Yup into the app with first-class Nuxt integration, global access, and typed extension support.",
     "features_title": "What it solves",
@@ -88,6 +97,9 @@ const resourceLinks = computed(() => [
     "link_nuxt_module": "Nuxt module"
   },
   "br": {
+    "seo_title": "nuxt-yup — Darlan Prado",
+    "seo_description": "Módulo oficial do Nuxt que integra o Yup com useYup() autoimportado, mensagens globais e extensões tipadas.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "about_title": "Sobre o módulo",
     "about_p1": "Módulo oficial do Nuxt que traz o Yup para a aplicação, com integração nativa, acesso global e suporte a extensões tipadas.",
     "features_title": "O que resolve",

@@ -2,6 +2,12 @@
 const { t } = useI18n({ useScope: 'local' })
 const localePath = useLocalePath()
 
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
+})
+
 const cards = computed(() => [
   {
     title: t('title-nuxt-yup'),
@@ -38,6 +44,9 @@ const cards = computed(() => [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "Libraries — Darlan Prado",
+    "seo_description": "Official modules in the Nuxt ecosystem.",
+    "og_image_alt": "Darlan Prado, web developer",
     "title": "Libraries",
     "title-nuxt-yup": "nuxt-yup",
     "description-nuxt-yup": "Official Nuxt module that brings Yup in with auto-imported useYup(), global messages, and typed extensions.",
@@ -45,6 +54,9 @@ const cards = computed(() => [
     "description-nuxt-zod": "Official Nuxt module that brings Zod into the app and Nitro, with useZod(), shared schemas, and request validation."
   },
   "br": {
+    "seo_title": "Bibliotecas — Darlan Prado",
+    "seo_description": "Módulos oficiais do ecossistema Nuxt.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "title": "Bibliotecas",
     "title-nuxt-yup": "nuxt-yup",
     "description-nuxt-yup": "Módulo oficial do Nuxt que integra o Yup com useYup() autoimportado, mensagens globais e extensões tipadas.",

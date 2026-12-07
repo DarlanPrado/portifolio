@@ -6,9 +6,10 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
-useSeoMeta({
+useSocialSeo({
   title: () => t('seo_title'),
-  description: () => t('seo_description')
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
 })
 
 const technologies = [
@@ -53,6 +54,8 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
     alt: t(shot.altKey)
   }))
 )
+
+provideCaseGallery(galleryImages)
 </script>
 
 <template>
@@ -65,6 +68,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
 
       <UContainer>
         <UPageBody>
+          <ProjectsProjectCover />
           <div class="mx-4 space-y-8">
             <section>
               <h3 class="mb-3 text-2xl font-semibold text-default">
@@ -94,7 +98,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
           <div class="mx-4 mt-8">
-            <CaseGallery :images="galleryImages" />
+            <CaseGallery />
           </div>
           <ProjectsProjectNextCase />
         </UPageBody>
@@ -117,7 +121,8 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
     "img_trilha_alt": "Security Essentials trail page on Hacking Club, with the lesson list and section progress",
     "img_aula_alt": "Lesson screen from the Security Essentials trail on Hacking Club, with the video player and the section list",
     "seo_title": "Hacking Club — Darlan Prado",
-    "seo_description": "Crowsec EdTech’s B2C platform for hands-on hacking practice. Through HiSoft, I worked on maintenance, fixing bugs and improving UX/UI and performance."
+    "seo_description": "Crowsec EdTech’s B2C platform for hands-on hacking practice. Through HiSoft, I worked on maintenance, fixing bugs and improving UX/UI and performance.",
+    "og_image_alt": "Darlan Prado, web developer"
   },
   "br": {
     "subtitle": "Crowsec EdTech, via HiSoft, mar–nov/2026",
@@ -131,7 +136,8 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
     "img_trilha_alt": "Página da trilha Security Essentials no Hacking Club, com a lista de aulas e o progresso da seção",
     "img_aula_alt": "Tela de aula da trilha Security Essentials no Hacking Club, com o player de vídeo e a lista da seção",
     "seo_title": "Hacking Club — Darlan Prado",
-    "seo_description": "Plataforma B2C da Crowsec EdTech para aprender hacking na prática. Pela HiSoft, atuei na manutenção, com correção de bugs e melhorias de UX/UI e de performance."
+    "seo_description": "Plataforma B2C da Crowsec EdTech para aprender hacking na prática. Pela HiSoft, atuei na manutenção, com correção de bugs e melhorias de UX/UI e de performance.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web"
   }
 }
 </i18n>
