@@ -10,6 +10,12 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
+})
+
 const technologies = [
   'nuxt',
   'vue',
@@ -70,6 +76,9 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "BashApp — Darlan Prado",
+    "seo_description": "A tool to control access for all clients to their respective contracted services, as well as providing access to usage reports and operational monitoring.",
+    "og_image_alt": "Darlan Prado, web developer",
     "hero_image_alt": "Screenshot of the BashApp customer access, usage reporting, and operations monitoring dashboard home screen",
     "about_title": "About the project",
     "about_p1": "Platform built for Bash Technology, a Santa Catarina–based company focused on business communications — born from a call-center operation and evolved to build its own customer-service tools. The system centralizes access to Bash products: SoftPhone, dialer, web chat, and chatbot, with multichannel support integrating WhatsApp, Instagram, and Facebook in one place.",
@@ -78,6 +87,9 @@ const technologies = [
     "contribution_p2": "Major challenges included integrating the webphone (Asterisk) and chatbot (Twilio) with legacy systems, managing real-time communication over WebSocket, and optimizing flows for high concurrent load. The platform served around 200 operators and more than 5,000 customers per month."
   },
   "br": {
+    "seo_title": "BashApp — Darlan Prado",
+    "seo_description": "Ferramenta para controlar o acesso de todos os clientes com os seus devidos serviços contratados, além de dar acesso ao relatório de uso, monitoramento operacional.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "hero_image_alt": "Captura de tela da interface inicial do BashApp para controle de acesso, relatórios de uso e monitoramento operacional",
     "about_title": "Sobre o projeto",
     "about_p1": "Plataforma desenvolvida para a Bash Technology, empresa catarinense especializada em comunicação empresarial — nascida de uma operação de call center e que evoluiu para criar suas próprias ferramentas de atendimento. O sistema centraliza o acesso a todos os produtos da Bash: SoftPhone, Discador, Webchat e ChatBot, além de suporte a multicanais integrando WhatsApp, Instagram e Facebook em um único lugar.",

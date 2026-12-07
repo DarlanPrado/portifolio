@@ -82,6 +82,10 @@ export default defineNuxtConfig({
     sitemap: 'https://darlanprado.vercel.app/sitemap.xml'
   },
 
+  sitemap: {
+    autoI18n: true
+  },
+
   ...(enableSentry
     ? {
         sentry: {
@@ -96,6 +100,7 @@ export default defineNuxtConfig({
     : {}),
 
   i18n: {
+    baseUrl: 'https://darlanprado.vercel.app',
     defaultLocale: 'br',
     strategy: 'prefix_except_default',
     locales: [

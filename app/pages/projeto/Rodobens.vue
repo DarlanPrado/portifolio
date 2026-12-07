@@ -10,6 +10,12 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
+})
+
 const technologies = [
   'nuxt',
   'vue',
@@ -67,6 +73,9 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "Rodobens — Darlan Prado",
+    "seo_description": "Internal system for managing vehicle financing sales, customer tracking, document issuance, and management reports.",
+    "og_image_alt": "Darlan Prado, web developer",
     "hero_image_alt": "Screenshot of the Rodobens internal vehicle financing sales management system home screen",
     "about_title": "About the project",
     "about_p1": "Internal system built for the Rodobens group — Brazil’s largest Mercedes-Benz truck dealer, with over 70 years in the market and a national presence. The platform digitizes the vehicle financing journey from first customer contact through document issuance and management reporting.",
@@ -75,6 +84,9 @@ const technologies = [
     "contribution_p2": "I performed a technical analysis of the legacy CRM (VTiger on Laravel), studying its business rules, integrations, and critical behaviors that had to be preserved. I contributed to solution architecture planning — technology choices, design patterns, cloud layout, and CI/CD pipelines — and supported integration design with Salesforce and banking systems for government rural financing programs. The work was strongly focused on security and LGPD compliance."
   },
   "br": {
+    "seo_title": "Rodobens — Darlan Prado",
+    "seo_description": "Sistema interno para gestão de vendas de financiamentos de veículos, acompanhamento de clientes, emissão de documentos e relatórios gerenciais.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "hero_image_alt": "Captura de tela da interface inicial do sistema interno Rodobens de gestão de financiamento de veículos",
     "about_title": "Sobre o projeto",
     "about_p1": "Sistema interno desenvolvido para o grupo Rodobens — maior vendedora de caminhões Mercedes-Benz do Brasil, com mais de 70 anos de mercado e presença nacional. A plataforma digitaliza o processo de financiamento de veículos, do primeiro contato com o cliente até a emissão de documentos e relatórios de gestão.",

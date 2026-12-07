@@ -10,6 +10,12 @@ const { t } = useI18n({
   useScope: 'local'
 })
 
+useSocialSeo({
+  title: () => t('seo_title'),
+  description: () => t('seo_description'),
+  ogImageAlt: () => t('og_image_alt')
+})
+
 const technologies = [
   'nuxt',
   'vue',
@@ -64,6 +70,9 @@ const technologies = [
 <i18n lang="json">
 {
   "us": {
+    "seo_title": "ResumePro — Darlan Prado",
+    "seo_description": "Tool for creating customized resumes.",
+    "og_image_alt": "Darlan Prado, web developer",
     "hero_image_alt": "Screenshot of the ResumePro résumé builder application home screen with live preview",
     "about_title": "About the project",
     "about_p1": "Personal tool to simplify building professional résumés. Users fill in a form with their information, see a live preview, and download the final PDF in one click — without wrestling with complex editors or manual formatting.",
@@ -71,6 +80,9 @@ const technologies = [
     "contribution_p1": "Project built from scratch on my own, using Nuxt, Vue, TypeScript, Tailwind, and Pinia. I implemented real-time preview as data changes on screen, and automatic PDF generation when the form is complete. It was a project to explore and consolidate the frontend stack in practice."
   },
   "br": {
+    "seo_title": "ResumePro — Darlan Prado",
+    "seo_description": "Ferramenta para criação de currículos personalizados.",
+    "og_image_alt": "Darlan Prado, desenvolvedor web",
     "hero_image_alt": "Captura de tela da interface inicial do ResumePro para criação de currículos com pré-visualização",
     "about_title": "Sobre o projeto",
     "about_p1": "Ferramenta pessoal criada para simplificar a criação de currículos profissionais. O usuário preenche um formulário com suas informações, visualiza o resultado em tempo real e baixa o PDF final com um clique — sem precisar lidar com editores complexos ou formatação manual.",
