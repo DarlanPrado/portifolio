@@ -6,6 +6,8 @@ const { t } = useI18n({
 const localePath = useLocalePath()
 
 const CONTACT_EMAIL = 'mailto:darlanprado.contact@gmail.com'
+const LINKEDIN_URL = 'https://linkedin.com/in/darlan-prado'
+const GITHUB_URL = 'https://github.com/DarlanPrado'
 
 const scrollHintVisible = ref(true)
 const prefersReducedMotion = ref(true)
@@ -75,6 +77,7 @@ onBeforeUnmount(() => {
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <UButton
+          class="basis-full sm:basis-auto"
           :to="localePath('projetos')"
           :label="t('hero_cta_projects')"
           color="neutral"
@@ -83,11 +86,34 @@ onBeforeUnmount(() => {
         />
         <UButton
           :to="CONTACT_EMAIL"
-          :label="t('hero_cta_contact')"
+          :label="t('hero_cta_email')"
+          :aria-label="t('hero_aria_email')"
           color="neutral"
           variant="outline"
           size="lg"
-          trailing-icon="i-lucide-mail"
+          icon="i-lucide-mail"
+        />
+        <UButton
+          :to="LINKEDIN_URL"
+          :label="t('hero_cta_linkedin')"
+          :aria-label="t('hero_aria_linkedin')"
+          target="_blank"
+          rel="noopener noreferrer"
+          color="neutral"
+          variant="outline"
+          size="lg"
+          icon="i-simple-icons-linkedin"
+        />
+        <UButton
+          :to="GITHUB_URL"
+          :label="t('hero_cta_github')"
+          :aria-label="t('hero_aria_github')"
+          target="_blank"
+          rel="noopener noreferrer"
+          color="neutral"
+          variant="outline"
+          size="lg"
+          icon="i-simple-icons-github"
         />
       </div>
     </div>
@@ -140,14 +166,24 @@ onBeforeUnmount(() => {
     "title_page": "Fullstack Developer",
     "hero_intro": "I build web applications with Vue 3, Nuxt and TypeScript, from architecture to interface, and also work on the backend with Node, Go and Laravel.",
     "hero_cta_projects": "View Projects",
-    "hero_cta_contact": "Contact",
+    "hero_cta_email": "Email",
+    "hero_cta_linkedin": "LinkedIn",
+    "hero_cta_github": "GitHub",
+    "hero_aria_email": "Send email to Darlan Prado",
+    "hero_aria_linkedin": "Open LinkedIn profile in a new tab",
+    "hero_aria_github": "Open GitHub profile in a new tab",
     "hero_scroll_hint": "Scroll to main stacks section"
   },
   "br": {
     "title_page": "Desenvolvedor Fullstack",
     "hero_intro": "Construo aplicações web com Vue 3, Nuxt e TypeScript, da arquitetura à interface, e também trabalho no backend com Node, Go e Laravel.",
     "hero_cta_projects": "Ver projetos",
-    "hero_cta_contact": "Contato",
+    "hero_cta_email": "E-mail",
+    "hero_cta_linkedin": "LinkedIn",
+    "hero_cta_github": "GitHub",
+    "hero_aria_email": "Enviar e-mail para Darlan Prado",
+    "hero_aria_linkedin": "Abrir perfil no LinkedIn em nova aba",
+    "hero_aria_github": "Abrir perfil no GitHub em nova aba",
     "hero_scroll_hint": "Rolar até a seção de stacks"
   }
 }
