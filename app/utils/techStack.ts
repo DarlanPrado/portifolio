@@ -27,7 +27,7 @@ export type TechStackSlug = (typeof TECH_STACK_SLUGS)[number]
 
 export const TECH_STACK_META: Record<
   TechStackSlug,
-  { label: string, icon: string }
+  { label: string, icon?: string }
 > = {
   'nuxt': { label: 'Nuxt', icon: 'i-logos-nuxt-icon' },
   'vue': { label: 'Vue', icon: 'i-logos-vue' },
@@ -44,11 +44,11 @@ export const TECH_STACK_META: Record<
   'jenkins': { label: 'Jenkins', icon: 'i-logos-jenkins' },
   'grafana': { label: 'Grafana', icon: 'i-logos-grafana' },
   'gitlab': { label: 'GitLab', icon: 'i-logos-gitlab-icon' },
-  'yup': { label: 'Yup', icon: 'i-simple-icons-yup' },
+  'yup': { label: 'Yup', icon: 'i-lucide-badge-check' },
   'zod': { label: 'Zod', icon: 'i-simple-icons-zod' },
-  'nitro': { label: 'Nitro', icon: 'i-simple-icons-nuxtdotjs' },
+  'nitro': { label: 'Nitro', icon: 'i-simple-icons-nuxt' },
   'tanstack-query': { label: 'TanStack Query', icon: 'i-simple-icons-reactquery' },
   'nuxt-security': { label: 'nuxt-security', icon: 'i-lucide-shield-check' },
-  'nuxt-ui': { label: 'Nuxt UI', icon: 'i-simple-icons-nuxtdotjs' },
-  'nuxt-layers': { label: 'Nuxt Layers', icon: 'i-simple-icons-nuxtdotjs' }
+  'nuxt-ui': { label: 'Nuxt UI', icon: 'i-simple-icons-nuxt' },
+  'nuxt-layers': { label: 'Nuxt Layers', icon: 'i-simple-icons-nuxt' }
 }
