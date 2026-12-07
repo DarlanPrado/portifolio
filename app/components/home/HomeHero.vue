@@ -6,10 +6,6 @@ const { t } = useI18n({
 const localePath = useLocalePath()
 
 const CONTACT_EMAIL = 'mailto:darlanprado.contact@gmail.com'
-
-const flipWords = computed((): string[] =>
-  t('hero_flip_words_csv').split('|').map(word => word.trim())
-)
 </script>
 
 <template>
@@ -26,9 +22,8 @@ const flipWords = computed((): string[] =>
       <p class="mt-3 text-lg text-muted sm:text-xl">
         {{ t('title_page') }}
       </p>
-      <p class="mt-6 text-base text-muted sm:text-lg">
-        {{ t('hero_flip_prefix') }}
-        <HomeFlipWords :words="flipWords" />
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted text-pretty sm:text-lg">
+        {{ t('hero_intro') }}
       </p>
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <UButton
@@ -59,15 +54,13 @@ const flipWords = computed((): string[] =>
 {
   "us": {
     "title_page": "Fullstack Developer",
-    "hero_flip_prefix": "I build web apps with",
-    "hero_flip_words_csv": "Vue 3|Nuxt|TypeScript|Node",
+    "hero_intro": "I build web applications with Vue 3, Nuxt and TypeScript, from architecture to interface, and also work on the backend with Node, Go and Laravel.",
     "hero_cta_projects": "View Projects",
     "hero_cta_contact": "Contact"
   },
   "br": {
     "title_page": "Desenvolvedor Fullstack",
-    "hero_flip_prefix": "Crio aplicações web com",
-    "hero_flip_words_csv": "Vue 3|Nuxt|TypeScript|Node",
+    "hero_intro": "Construo aplicações web com Vue 3, Nuxt e TypeScript, da arquitetura à interface, e também trabalho no backend com Node, Go e Laravel.",
     "hero_cta_projects": "Ver projetos",
     "hero_cta_contact": "Contato"
   }
