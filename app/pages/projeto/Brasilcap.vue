@@ -56,6 +56,7 @@ const technologies = [
             </section>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
+          <ProjectsProjectNextCase />
         </UPageBody>
       </UContainer>
     </UContainer>

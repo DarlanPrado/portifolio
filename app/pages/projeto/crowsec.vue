@@ -69,6 +69,7 @@ const platformUrl = 'https://app.crowsec.com.br/login'
             </div>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
+          <ProjectsProjectNextCase />
         </UPageBody>
       </UContainer>
     </UContainer>

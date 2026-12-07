@@ -96,6 +96,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
           <div class="mx-4 mt-8">
             <CaseGallery :images="galleryImages" />
           </div>
+          <ProjectsProjectNextCase />
         </UPageBody>
       </UContainer>
     </UContainer>
