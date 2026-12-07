@@ -112,7 +112,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="sectionRef"
-    class="pointer-events-none absolute inset-x-0 bottom-0 top-[min(42%,16rem)] overflow-hidden mask-[linear-gradient(to_bottom,transparent_0%,black_28%,black_78%,transparent_100%)] sm:top-36"
+    class="home-hero-parallax-mask pointer-events-none absolute inset-x-0 bottom-0 top-[min(42%,16rem)] overflow-hidden sm:top-36"
     aria-hidden="true"
   >
     <div
@@ -173,3 +173,31 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.home-hero-parallax-mask {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  .home-hero-parallax-mask {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+}
+</style>
