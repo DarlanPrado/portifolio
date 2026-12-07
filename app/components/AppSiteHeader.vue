@@ -29,7 +29,7 @@ const navItems = computed<NavigationMenuItem[]>(() => [
 ])
 
 const pillNavUi = {
-  link: 'px-2.5 py-1.5 text-sm font-medium rounded-full transition-colors',
+  link: 'px-2.5 py-1.5 text-sm font-medium rounded-full transition-colors after:content-none after:h-0 after:bg-transparent',
   linkLeadingIcon: 'hidden'
 } as const
 
@@ -67,8 +67,6 @@ const desktopNavUi = {
           :items="navItems"
           variant="link"
           color="primary"
-          highlight
-          highlight-color="primary"
           class="max-w-full"
           :ui="desktopNavUi"
         />
@@ -144,8 +142,6 @@ const desktopNavUi = {
           orientation="vertical"
           variant="link"
           color="primary"
-          highlight
-          highlight-color="primary"
           class="-mx-2.5"
           :ui="pillNavUi"
         />
