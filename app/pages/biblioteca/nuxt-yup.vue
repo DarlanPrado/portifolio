@@ -37,6 +37,10 @@ const resourceLinks = computed(() => [
   <UPage class="flex flex-col">
     <UContainer>
       <LibrariesModuleDetailsHeader title="nuxt-yup" />
+      <LibrariesNpmPackageDownloads
+        package-name="nuxt-yup"
+        class="mt-2 px-4 sm:px-6 lg:px-8"
+      />
 
       <UContainer>
         <UPageBody>
