@@ -22,7 +22,8 @@ function homeHref(slug: TechStackSlug) {
       class="inline-flex items-center gap-1.5 rounded-full border border-default px-2.5 py-1 text-xs text-muted transition-colors hover:bg-elevated/50 hover:text-default"
     >
       <UIcon
-        :name="TECH_STACK_META[slug].icon"
+        v-if="TECH_STACK_META[slug].icon"
+        :name="TECH_STACK_META[slug].icon!"
         class="size-3.5 shrink-0"
       />
       <span>{{ TECH_STACK_META[slug].label }}</span>
