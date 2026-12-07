@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import {
-  projectDetailHeroImageSizes,
-  projectScreenshotDensities,
-  projectScreenshotDimensions
-} from '~/utils/nuxtImageSizes'
+import type { CaseGalleryImage } from '~/components/CaseGallery.vue'
+import { projectScreenshotDimensions } from '~/utils/nuxtImageSizes'
 import type { TechStackSlug } from '~/utils/techStack'
 
 const { t } = useI18n({
@@ -28,6 +25,17 @@ const technologies = [
   'grafana',
   'jenkins'
 ] as const satisfies readonly TechStackSlug[]
+
+const galleryImages = computed<CaseGalleryImage[]>(() => [
+  {
+    src: '/projects/bash_app/home.png',
+    width: projectScreenshotDimensions.width,
+    height: projectScreenshotDimensions.height,
+    alt: t('hero_image_alt')
+  }
+])
+
+provideCaseGallery(galleryImages)
 </script>
 
 <template>
@@ -37,16 +45,7 @@ const technologies = [
 
       <UContainer>
         <UPageBody>
-          <NuxtImg
-            class="w-full rounded-2xl"
-            src="/projects/bash_app/home.png"
-            :width="projectScreenshotDimensions.width"
-            :height="projectScreenshotDimensions.height"
-            format="webp"
-            :densities="projectScreenshotDensities"
-            :sizes="projectDetailHeroImageSizes"
-            :alt="t('hero_image_alt')"
-          />
+          <ProjectsProjectCover />
           <div class="mx-4 space-y-8">
             <section>
               <h2 class="mb-3 text-2xl font-semibold text-default">
@@ -67,6 +66,9 @@ const technologies = [
             </section>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
+          <div class="mx-4 mt-8">
+            <CaseGallery />
+          </div>
         </UPageBody>
       </UContainer>
     </UContainer>

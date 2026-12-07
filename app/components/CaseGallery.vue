@@ -12,39 +12,22 @@ export interface CaseGalleryImage {
   alt: string
 }
 
-const props = defineProps<{
-  images: CaseGalleryImage[]
-}>()
+const {
+  gridImages,
+  activeImage,
+  isOpen,
+  hasMultiple,
+  openAt,
+  goPrev,
+  goNext
+} = useCaseGallery()
 
 const { t } = useI18n({
   useScope: 'local'
 })
 
-const isOpen = ref(false)
-const activeIndex = ref(0)
-
-const activeImage = computed(() => props.images[activeIndex.value])
-
-const hasMultiple = computed(() => props.images.length > 1)
-
-function openAt(index: number) {
-  activeIndex.value = index
-  isOpen.value = true
-}
-
-function goPrev() {
-  if (!props.images.length) {
-    return
-  }
-  activeIndex.value
-    = (activeIndex.value - 1 + props.images.length) % props.images.length
-}
-
-function goNext() {
-  if (!props.images.length) {
-    return
-  }
-  activeIndex.value = (activeIndex.value + 1) % props.images.length
+function gridOpenAt(gridIndex: number) {
+  openAt(gridIndex + 1)
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -80,14 +63,17 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <div
+    v-if="gridImages.length"
+    class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+  >
     <button
-      v-for="(image, index) in images"
+      v-for="(image, index) in gridImages"
       :key="image.src"
       type="button"
       class="group relative aspect-video cursor-zoom-in overflow-hidden rounded-2xl border border-default bg-elevated/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       :aria-label="image.alt"
-      @click="openAt(index)"
+      @click="gridOpenAt(index)"
     >
       <NuxtImg
         :src="image.src"
