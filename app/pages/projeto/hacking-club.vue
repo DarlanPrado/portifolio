@@ -54,6 +54,8 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
     alt: t(shot.altKey)
   }))
 )
+
+provideCaseGallery(galleryImages)
 </script>
 
 <template>
@@ -66,6 +68,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
 
       <UContainer>
         <UPageBody>
+          <ProjectsProjectCover />
           <div class="mx-4 space-y-8">
             <section>
               <h3 class="mb-3 text-2xl font-semibold text-default">
@@ -95,7 +98,7 @@ const galleryImages = computed<CaseGalleryImage[]>(() =>
           </div>
           <ProjectsProjectTechBadges :technologies="[...technologies]" />
           <div class="mx-4 mt-8">
-            <CaseGallery :images="galleryImages" />
+            <CaseGallery />
           </div>
         </UPageBody>
       </UContainer>
