@@ -11,14 +11,16 @@ html {
  * Estratégia cross-browser:
  * - Chromium / Safari / Edge: apenas ::-webkit-scrollbar-* (sem scrollbar-color no
  *   documento). No Chrome 121+, scrollbar-color definida desativa os pseudo-elementos.
- * - Firefox: scrollbar-width + scrollbar-color via @-moz-document (não afeta Blink).
+ * - Firefox: scrollbar-width + scrollbar-color no `*`; em motores com
+ *   `selector(::-webkit-scrollbar)` (Blink/WebKit), resetamos para `auto` para
+ *   não desativar os pseudo-elementos no Chrome 121+.
  */
 @layer base {
   :root {
     --scrollbar-size: 6px;
     --scrollbar-track: var(--ui-bg);
-    --scrollbar-thumb: color-mix(in oklch, var(--ui-text-dimmed) 42%, var(--ui-border-accented));
-    --scrollbar-thumb-hover: color-mix(in oklch, var(--ui-primary) 32%, var(--ui-border-accented));
+    --scrollbar-thumb: color-mix(in oklch, var(--ui-text-toned) 45%, var(--ui-border-accented));
+    --scrollbar-thumb-hover: color-mix(in oklch, var(--ui-primary) 40%, var(--ui-border-accented));
   }
 
   *::-webkit-scrollbar {
@@ -44,10 +46,15 @@ html {
     background: var(--scrollbar-track);
   }
 
-  @-moz-document url-prefix() {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  @supports selector(::-webkit-scrollbar) {
     * {
-      scrollbar-width: thin;
-      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: auto;
+      scrollbar-color: auto;
     }
   }
 }
