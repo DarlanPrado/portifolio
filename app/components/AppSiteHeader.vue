@@ -50,12 +50,12 @@ const desktopNavUi = {
     >
       <NuxtLink
         :to="localePath('/')"
-        :aria-label="t('brandHomeAria')"
         class="focus-visible:outline-primary flex shrink-0 items-center gap-2 rounded-lg py-0.5 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
+        <span class="sr-only">{{ t('brandHomeAria') }}</span>
         <span
           aria-hidden="true"
-          class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white"
+          class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sky-700 text-xs font-bold text-white dark:bg-sky-600"
         >DP</span>
         <span class="hidden text-sm font-semibold tracking-tight text-default sm:inline">
           Darlan Prado
@@ -74,7 +74,9 @@ const desktopNavUi = {
 
       <div class="ml-auto flex items-center gap-0.5">
         <div class="hidden items-center gap-0.5 md:flex">
-          <UColorModeButton />
+          <UColorModeButton
+            :aria-label="t('colorMode')"
+          />
 
           <UButton
             v-if="appConfig.cv?.enabled"
@@ -120,7 +122,7 @@ const desktopNavUi = {
           variant="ghost"
           color="neutral"
           size="sm"
-          class="md:hidden"
+          class="min-h-11 min-w-11 md:hidden"
           :aria-label="t('openMenu')"
           :aria-expanded="isMobileMenuOpen"
           @click="isMobileMenuOpen = true"
@@ -149,7 +151,9 @@ const desktopNavUi = {
         <USeparator class="my-4" />
 
         <div class="flex flex-wrap items-center gap-1">
-          <UColorModeButton />
+          <UColorModeButton
+            :aria-label="t('colorMode')"
+          />
 
           <UButton
             v-if="appConfig.cv?.enabled"
@@ -199,7 +203,8 @@ const desktopNavUi = {
     "downloadCv": "Download CV",
     "primaryNav": "Main navigation",
     "openMenu": "Open menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "colorMode": "Toggle color mode"
   },
   "br": {
     "brandHomeAria": "Darlan Prado, início",
@@ -209,7 +214,8 @@ const desktopNavUi = {
     "downloadCv": "Baixar CV",
     "primaryNav": "Navegação principal",
     "openMenu": "Abrir menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "colorMode": "Alternar tema claro ou escuro"
   }
 }
 </i18n>

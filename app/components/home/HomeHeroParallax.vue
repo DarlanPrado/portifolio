@@ -42,6 +42,25 @@ function onScroll() {
 
 const rows = computed(() => homeHeroParallaxRows(isCompact.value))
 
+const lcpSrc = computed(() => rows.value[0]?.[0]?.src)
+
+useHead(() => {
+  const href = lcpSrc.value
+  if (!href) {
+    return {}
+  }
+  return {
+    link: [
+      {
+        rel: 'preload',
+        as: 'image',
+        href,
+        fetchpriority: 'high'
+      }
+    ]
+  }
+})
+
 function rowTranslate(rowIndex: number) {
   if (prefersReducedMotion.value) {
     return 'translate3d(0,0,0)'
@@ -159,7 +178,8 @@ onBeforeUnmount(() => {
               :densities="projectScreenshotDensities"
               :sizes="homeHeroParallaxCardSizes"
               :loading="imageLoading(rowIndex, cardIndex)"
-              class="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
+              :fetchpriority="rowIndex === 0 && cardIndex === 0 ? 'high' : 'auto'"
+              class="size-full object-cover object-top transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               :class="item.boost ? 'brightness-[1.14] contrast-[1.05] saturate-[1.05]' : 'brightness-[1.03]'"
             />
           </div>
@@ -188,6 +208,12 @@ onBeforeUnmount(() => {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-parallax-mask :deep(img) {
+    transition: none !important;
+  }
 }
 
 @media (max-width: 640px) {

@@ -12,7 +12,6 @@ export default defineNuxtConfig({
     '@nuxtjs/html-validator',
     '@nuxtjs/i18n',
     '@nuxt/image',
-    'nuxt-libras',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     ...(enableSentry ? ['@sentry/nuxt/module'] as const : []),
@@ -21,7 +20,8 @@ export default defineNuxtConfig({
 
   $production: {
     image: {
-      provider: 'vercel'
+      // Local `nuxt preview` / Lighthouse: IPX. Vercel deploy sets VERCEL and keeps the Vercel provider.
+      provider: process.env.VERCEL ? 'vercel' : 'ipx'
     }
   },
 

@@ -5,6 +5,31 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/*
+ * VLibras (nuxt-libras): botão fixo — no mobile, canto inferior esquerdo para não cobrir
+ * CTAs do hero (centro/direita) nem o menu flutuante no topo (z-50).
+ */
+div[vw].enabled {
+  z-index: 40;
+}
+
+div[vw-access-button],
+#vlibras-access {
+  top: auto !important;
+  right: auto !important;
+  left: max(0.75rem, env(safe-area-inset-left, 0px)) !important;
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (min-width: 640px) {
+  div[vw-access-button],
+  #vlibras-access {
+    left: auto !important;
+    right: max(1rem, env(safe-area-inset-right, 0px)) !important;
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
 

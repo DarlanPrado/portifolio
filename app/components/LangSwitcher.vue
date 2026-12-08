@@ -42,8 +42,8 @@ watch(locale, (code) => {
       variant="ghost"
       color="neutral"
       size="sm"
+      class="min-h-11 min-w-11"
       :icon="`i-flagpack-${locale}`"
-      :aria-label="locale === 'br' ? 'Idioma: português' : 'Language: English'"
     >
       <span class="text-xs font-semibold tabular-nums">{{ localeCode }}</span>
     </UButton>
