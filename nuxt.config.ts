@@ -21,7 +21,8 @@ export default defineNuxtConfig({
 
   $production: {
     image: {
-      provider: 'vercel'
+      // Local `nuxt preview` / Lighthouse: IPX. Vercel deploy sets VERCEL and keeps the Vercel provider.
+      provider: process.env.VERCEL ? 'vercel' : 'ipx'
     }
   },
 

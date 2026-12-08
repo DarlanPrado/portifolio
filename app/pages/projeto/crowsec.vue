@@ -37,17 +37,17 @@ const platformUrl = 'https://app.crowsec.com.br/login'
         <UPageBody>
           <div class="mx-4 space-y-8">
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('about_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('about_p1') }}</p>
               </div>
             </section>
             <section>
-              <h3 class="mb-3 text-2xl font-semibold text-default">
+              <h2 class="mb-3 text-2xl font-semibold text-default">
                 {{ t('contribution_title') }}
-              </h3>
+              </h2>
               <div class="space-y-3 text-muted">
                 <p>{{ t('contribution_intro') }}</p>
                 <ul class="list-disc space-y-2 ps-5">

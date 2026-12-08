@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
     @pointerleave="onPointerLeave"
   >
     <div
-      class="h-full transition-transform duration-300 ease-out will-change-transform [transform-style:preserve-3d]"
+      class="h-full transition-transform duration-300 ease-out will-change-transform [transform-style:preserve-3d] motion-reduce:transition-none motion-reduce:will-change-auto"
       :style="{ transform: innerTransform }"
     >
       <div

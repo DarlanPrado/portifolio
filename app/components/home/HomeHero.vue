@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
       <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted text-pretty sm:text-lg">
         {{ t('hero_intro') }}
       </p>
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3 max-sm:pb-2">
         <UButton
           :to="localePath('projetos')"
           :label="t('hero_cta_projects')"

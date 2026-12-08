@@ -16,6 +16,9 @@ node_modules
 logs
 *.log
 
+# Lighthouse local reports
+lighthouse-reports*/
+
 # Misc
 .DS_Store
 .fleet

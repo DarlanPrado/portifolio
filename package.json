@@ -33,7 +33,10 @@
     "@nuxtjs/html-validator": "^2.1.0",
     "@nuxtjs/i18n": "^10.2.1",
     "@types/node": "^26.6.11",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^9.39.2",
+    "lighthouse": "^13.7.0",
+    "puppeteer-core": "^26.0.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4",
     "vue-tsc": "^3.2.4"
