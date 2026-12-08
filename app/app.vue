@@ -1,5 +1,6 @@
 <script setup>
-const { t, locale } = useI18n({ useScope: 'local' })
+const { t } = useI18n({ useScope: 'local' })
+const { locale } = useI18n()
 
 const isPtBr = computed(() => locale.value === 'br')
 
@@ -64,11 +65,13 @@ useSocialSeo({
           color="neutral"
           variant="ghost"
         />
-        <!-- VLibras: plugin instancia Widget uma vez — v-if quebrava ao remontar; v-show só oculta o markup [vw] -->
-        <VLibras
-          v-show="isPtBr"
-          :aria-hidden="!isPtBr"
-        />
+        <!-- VLibras: somente pt-BR; lifecycle no plugin `vlibras.client.ts` (sem script em /us) -->
+        <ClientOnly>
+          <VLibras
+            v-show="isPtBr"
+            :aria-hidden="!isPtBr"
+          />
+        </ClientOnly>
       </template>
     </UFooter>
   </UApp>

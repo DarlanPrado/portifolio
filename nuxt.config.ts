@@ -12,7 +12,6 @@ export default defineNuxtConfig({
     '@nuxtjs/html-validator',
     '@nuxtjs/i18n',
     '@nuxt/image',
-    'nuxt-libras',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     ...(enableSentry ? ['@sentry/nuxt/module'] as const : []),
