@@ -46,12 +46,14 @@ html {
     background: var(--scrollbar-track);
   }
 
+  html,
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
   @supports selector(::-webkit-scrollbar) {
+    html,
     * {
       scrollbar-width: auto;
       scrollbar-color: auto;
