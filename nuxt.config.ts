@@ -33,7 +33,8 @@ export default defineNuxtConfig({
 
   site: {
     url: 'https://darlanprado.vercel.app',
-    name: 'Darlan Prado'
+    name: 'Darlan Prado',
+    indexable: true
   },
 
   runtimeConfig: {
@@ -79,11 +80,13 @@ export default defineNuxtConfig({
   },
 
   robots: {
-    sitemap: 'https://darlanprado.vercel.app/sitemap.xml'
+    allow: '/'
   },
 
   sitemap: {
-    autoI18n: true
+    autoI18n: true,
+    excludeAppSources: true,
+    sources: ['/api/__sitemap__/public-urls']
   },
 
   ...(enableSentry
@@ -120,6 +123,18 @@ export default defineNuxtConfig({
       'biblioteca/nuxt-yup': {
         us: '/library/nuxt-yup',
         br: '/biblioteca/nuxt-yup'
+      },
+      'biblioteca/nuxt-zod': {
+        us: '/library/nuxt-zod',
+        br: '/biblioteca/nuxt-zod'
+      },
+      'projeto/crowsec': {
+        us: '/project/crowsec',
+        br: '/projeto/crowsec'
+      },
+      'projeto/hacking-club': {
+        us: '/project/hacking-club',
+        br: '/projeto/hacking-club'
       },
       'projeto/BashApp': {
         us: '/project/bashapp',
