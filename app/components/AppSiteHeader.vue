@@ -74,7 +74,7 @@ const desktopNavUi = {
 
       <div class="ml-auto flex items-center gap-0.5">
         <div class="hidden items-center gap-0.5 md:flex">
-          <UColorModeButton />
+          <AppColorModeButton />
 
           <UButton
             v-if="appConfig.cv?.enabled"
@@ -149,7 +149,7 @@ const desktopNavUi = {
         <USeparator class="my-4" />
 
         <div class="flex flex-wrap items-center gap-1">
-          <UColorModeButton />
+          <AppColorModeButton />
 
           <UButton
             v-if="appConfig.cv?.enabled"
