@@ -5,6 +5,53 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/*
+ * Scrollbars alinhadas ao tema Nuxt UI (light / .dark).
+ *
+ * Estratégia cross-browser:
+ * - Chromium / Safari / Edge: apenas ::-webkit-scrollbar-* (sem scrollbar-color no
+ *   documento). No Chrome 121+, scrollbar-color definida desativa os pseudo-elementos.
+ * - Firefox: scrollbar-width + scrollbar-color via @-moz-document (não afeta Blink).
+ */
+@layer base {
+  :root {
+    --scrollbar-size: 6px;
+    --scrollbar-track: var(--ui-bg);
+    --scrollbar-thumb: color-mix(in oklch, var(--ui-text-dimmed) 42%, var(--ui-border-accented));
+    --scrollbar-thumb-hover: color-mix(in oklch, var(--ui-primary) 32%, var(--ui-border-accented));
+  }
+
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 1px solid var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+
+  @-moz-document url-prefix() {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+  }
+}
+
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
 
