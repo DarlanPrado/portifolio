@@ -80,8 +80,7 @@ export default defineNuxtConfig({
   },
 
   robots: {
-    allow: '/',
-    sitemap: 'https://darlanprado.vercel.app/sitemap.xml'
+    allow: '/'
   },
 
   sitemap: {
